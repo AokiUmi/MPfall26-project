@@ -5,6 +5,7 @@ Compare generated tests, self-reviewed tests, and tests revised using static moc
 ## Repository layout
 
 - `adeline/`: AST mock detector, examples, and tests. See [detector README](adeline/README.md).
+- `chiahua/`: benchmark cases (flask, click), Docker image, and the evaluator for pass rate, coverage and mutation score. See [evaluation README](chiahua/README.md).
 - Other components can be added in separate top-level folders, with their own dependencies and run instructions.
 
 ## Next steps

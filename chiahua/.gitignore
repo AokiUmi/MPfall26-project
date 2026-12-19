@@ -1,0 +1,12 @@
+# Built by setup_repos
+benchmark/repos/
+.venvs/
+.venv/
+# Reports: regenerate with run_all (use `git add -f` to keep a final run)
+results/
+# Python and tool caches
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.coverage
+mutants/

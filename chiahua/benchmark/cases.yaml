@@ -1,0 +1,188 @@
+# Benchmark cases for the over-mocking experiments.
+# One case = one function under test. Paths are relative to the repository root.
+schema_version: "1.0"
+
+repos:
+  flask:
+    url: https://github.com/pallets/flask.git
+    tag: "3.1.3"
+    commit: 22d924701a6ae2e4cd01e9a15bbaf3946094af65
+    source_root: src          # Python import root; pass this to the detector's --source-root
+
+  click:
+    url: https://github.com/pallets/click.git
+    tag: "8.5.1"
+    commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+    source_root: src
+
+cases:
+  - id: flask-01
+    repo: flask
+    target: flask.config.Config.from_file
+    file: src/flask/config.py
+    internal_helpers:
+      - flask.config.Config.from_mapping
+    boundaries:               # mocks under these prefixes are legitimate; pass to the detector's --boundary
+      - builtins.open
+      - os.path
+    notes: Reads a config file from disk (boundary) and hands the data to from_mapping (internal).
+
+  - id: flask-02
+    repo: flask
+    target: flask.cli.locate_app
+    file: src/flask/cli.py
+    internal_helpers:
+      - flask.cli.find_best_app
+      - flask.cli.find_app_by_string
+    boundaries:
+      - builtins.__import__
+      - importlib
+    notes: Imports a module by name (boundary) and delegates app lookup to two internal helpers.
+
+  - id: flask-03
+    repo: flask
+    target: flask.config.Config.from_pyfile
+    file: src/flask/config.py
+    internal_helpers:
+      - flask.config.Config.from_object
+    boundaries:
+      - builtins.open
+      - os.path
+    notes: Reads and executes a Python file (boundary), then copies its names with from_object (internal).
+
+  - id: flask-05
+    repo: flask
+    target: flask.cli.ScriptInfo.load_app
+    file: src/flask/cli.py
+    internal_helpers:
+      - flask.cli.prepare_import
+      - flask.cli.locate_app
+      - flask.helpers.get_debug_flag
+    boundaries:
+      - os.environ
+      - os.getcwd
+    notes: Finds the app via a callback, an import path or wsgi.py/app.py, delegating to three internal helpers.
+
+  - id: flask-06
+    repo: flask
+    target: flask.sessions.SecureCookieSessionInterface.open_session
+    file: src/flask/sessions.py
+    internal_helpers:
+      - flask.sessions.SecureCookieSessionInterface.get_signing_serializer
+      - flask.sessions.SessionInterface.get_cookie_name
+    boundaries:
+      - itsdangerous
+    notes: Verifies a signed session cookie with itsdangerous (third-party) using two internal helpers.
+
+  - id: flask-07
+    repo: flask
+    target: flask.config.Config.get_namespace
+    file: src/flask/config.py
+    internal_helpers: []
+    boundaries: []
+    notes: Control case. Filters config keys by prefix; pure dict work, so a good test needs no mocks at all.
+
+  - id: flask-08
+    repo: flask
+    target: flask.app.Flask.handle_user_exception
+    file: src/flask/app.py
+    internal_helpers:
+      - flask.sansio.app.App.trap_http_exception
+      - flask.app.Flask.handle_http_exception
+      - flask.sansio.app.App._find_error_handler
+      - flask.app.Flask.ensure_sync
+    boundaries: []
+    notes: Core request handling. Sends an exception to an HTTP handler, a registered error handler, or re-raises it.
+
+  - id: flask-09
+    repo: flask
+    target: flask.sessions.SecureCookieSessionInterface.save_session
+    file: src/flask/sessions.py
+    internal_helpers:
+      - flask.sessions.SessionInterface.get_cookie_name
+      - flask.sessions.SessionInterface.get_cookie_domain
+      - flask.sessions.SessionInterface.get_cookie_path
+      - flask.sessions.SessionInterface.get_cookie_secure
+      - flask.sessions.SessionInterface.get_cookie_partitioned
+      - flask.sessions.SessionInterface.get_cookie_samesite
+      - flask.sessions.SessionInterface.get_cookie_httponly
+      - flask.sessions.SessionInterface.should_set_cookie
+      - flask.sessions.SessionInterface.get_expiration_time
+      - flask.sessions.SecureCookieSessionInterface.get_signing_serializer
+    boundaries:
+      - itsdangerous
+    notes: Many internal helpers (ten). Writes, refreshes or deletes the signed session cookie on the response.
+
+  - id: click-01
+    repo: click
+    target: click.types.Path.convert
+    file: src/click/types.py
+    internal_helpers:
+      - click.types.Path.coerce_path_result
+      - click.types.ParamType.fail
+      - click.utils.format_filename
+    boundaries:
+      - os.stat
+      - os.access
+      - os.path.realpath
+    notes: Checks a path against six flags (exists, file_okay, dir_okay, readable, writable, executable).
+
+  - id: click-02
+    repo: click
+    target: click.types.File.convert
+    file: src/click/types.py
+    internal_helpers:
+      - click.types.File.resolve_lazy_flag
+      - click._compat.open_stream
+      - click.utils._LazyFile
+      - click.utils.format_filename
+    boundaries:
+      - builtins.open
+    notes: Opens a file now or lazily, and registers close or flush on the context.
+
+  - id: click-03
+    repo: click
+    target: click.termui.confirm
+    file: src/click/termui.py
+    internal_helpers:
+      - click.termui._build_prompt
+      - click.termui._readline_prompt
+      - click.utils.echo
+    boundaries:
+      - builtins.input
+      - sys.stdin
+    notes: Yes/no prompt loop with a default, re-asking on invalid input and aborting on request.
+
+  - id: click-04
+    repo: click
+    target: click.core.Parameter.consume_value
+    file: src/click/core.py
+    internal_helpers:
+      - click.core.Parameter.value_from_envvar
+      - click.core.Context.lookup_default
+      - click.core.Parameter.get_default
+    boundaries:
+      - os.environ
+    notes: Picks a parameter's value from the command line, an environment variable, the default map or the default, in that order.
+
+  - id: click-05
+    repo: click
+    target: click.core.Group.resolve_command
+    file: src/click/core.py
+    internal_helpers:
+      - click.core.Group.get_command
+      - click.core.Command.parse_args
+      - click.utils.make_str
+      - click.parser._split_opt
+    boundaries: []
+    notes: Finds a subcommand by name, retrying with the token normaliser and raising NoSuchCommand.
+
+  - id: click-06
+    repo: click
+    target: click.formatting.wrap_text
+    file: src/click/formatting.py
+    internal_helpers:
+      - click._textwrap.TextWrapper
+      - click._compat.term_len
+    boundaries: []
+    notes: Control case. A pure function with no I/O, so a good test needs no mocks at all.
