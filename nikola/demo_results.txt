@@ -1,0 +1,11 @@
+Demo on 10 mock instances. Reviewer A uses draft labels for Nikola to review. Reviewer B is simulated.
+
+Reviewer agreement: 9/10 (90.0%)
+Cohen's kappa: 0.821
+Mock instances: 10
+Detector findings matched to mocks: 9/10
+Mocks with a detector-resolved target: 7/10 (70.0%)
+Uncertain final labels excluded from precision and recall: 1
+Detector findings adjudicated as not a mock: 0
+OM001: precision 100.0%, recall 33.3% (TP=1, FP=0, FN=2)
+OM001 + OM002: precision 33.3%, recall 66.7% (TP=2, FP=4, FN=1)
