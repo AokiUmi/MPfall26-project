@@ -71,5 +71,79 @@ class DetectorTests(unittest.TestCase):
         self.assertTrue(json.loads(result.stdout)["errors"])
 
 
+
+
+class MonkeyPatchTests(unittest.TestCase):
+    def scan(self, code):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'shop.py').write_text('def total(): return 2\ndef helper(): return 1\n')
+            test=root/'candidate.py'; test.write_text(code)
+            return analyze(test,targets=['shop.total'],source_root=root,boundaries=['os.environ','os.access'])
+
+    def test_fixture_string_object_and_state_forms(self):
+        findings=self.scan('''import shop
+import os
+
+def test_total(monkeypatch):
+    monkeypatch.setattr("shop.total", lambda: 2)
+    monkeypatch.setattr(shop, "helper", lambda: 1)
+    monkeypatch.setattr(os, "access", lambda *args: True)
+    monkeypatch.setenv("SETTING", "yes")
+    monkeypatch.setitem(shop.__dict__, "FLAG", True)
+''')
+        self.assertEqual([f['rule_id'] for f in findings],['OM001','OM002','BOUNDARY','BOUNDARY','STATE_PATCH'])
+        self.assertEqual(findings[0]['column'],5)
+
+    def test_constructor_context_aliases_and_shadowing(self):
+        findings=self.scan('''from pytest import MonkeyPatch as MP
+import shop
+
+def test_total(monkeypatch):
+    with monkeypatch.context() as temporary:
+        temporary.setattr(shop, "helper", lambda: 1)
+    with MP.context() as other:
+        other.setattr("shop.total", lambda: 2)
+    patcher = MP()
+    patcher.setattr(target=shop, name="total", value=lambda: 2)
+    alias = patcher
+    alias.setattr(shop, "helper", lambda: 1)
+    monkeypatch = object()
+    monkeypatch.setattr("shop.total", 2)
+''')
+        self.assertEqual([f['rule_id'] for f in findings],['OM002','OM001','OM001','OM002'])
+
+    def test_dynamic_instance_is_unresolved_and_arbitrary_setattr_is_not_a_patch(self):
+        findings=self.scan('''def test_total(monkeypatch, custom):
+    thing = object()
+    monkeypatch.setattr(thing, "helper", lambda: 1)
+    custom.setattr("shop.total", 2)
+''')
+        self.assertEqual(len(findings),1)
+        self.assertEqual(findings[0]['rule_id'],'UNRESOLVED')
+
+
+class SourceBindingTests(unittest.TestCase):
+    def test_package_reexports_and_unaliased_module_imports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); package=root/'pkg'; package.mkdir()
+            (package/'__init__.py').write_text('from .core import Thing\n')
+            (package/'core.py').write_text('import os\nclass Thing:\n    def run(self): return 1\n')
+            test=root/'candidate.py'; test.write_text('''from pkg import Thing
+import pkg.core as core
+from unittest.mock import patch
+
+@patch("pkg.Thing.run", return_value=1)
+def test_public_alias(mock_run): pass
+
+def test_object_alias(monkeypatch):
+    monkeypatch.setattr(Thing, "run", lambda self: 1)
+    monkeypatch.setattr(core.os, "access", lambda *args: True)
+''')
+            findings=analyze(test,targets=['pkg.core.Thing.run'],source_root=root,boundaries=['os.access'])
+            self.assertEqual([f['rule_id'] for f in findings],['OM001','OM001','BOUNDARY'])
+            self.assertEqual(findings[-1]['resolved_target'],'os.access')
+
+
 if __name__ == "__main__":
     unittest.main()

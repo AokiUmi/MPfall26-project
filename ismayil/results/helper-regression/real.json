@@ -1,0 +1,106 @@
+{
+  "schema_version": "2.0",
+  "case_id": "toy-01",
+  "label": "real",
+  "target": "shop.pricing.calculate_total",
+  "repo": {
+    "name": "toy",
+    "tag": "0",
+    "commit": "0000000000000000000000000000000000000000"
+  },
+  "test_file": "real.py",
+  "test_sha256": "85fbab5aacc8d8a4c63d3e7eacf2c3d231af908bd9aea0cdc988ef15f658c9ef",
+  "tests": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "timed_out": 0,
+    "not_run": 0,
+    "pass_rate": 1.0,
+    "not_passing": [],
+    "problem": null
+  },
+  "coverage": {
+    "line_percent": 100.0,
+    "lines_covered": 6,
+    "lines_total": 6,
+    "branch_percent": 100.0,
+    "branches_covered": 4,
+    "branches_total": 4,
+    "problem": null
+  },
+  "mutation": {
+    "total": 15,
+    "killed": 14,
+    "survived": 1,
+    "no_tests": 0,
+    "timeout": 0,
+    "other": 0,
+    "score": 0.9333,
+    "survivors": [
+      "shop.pricing.x_calculate_total__mutmut_6"
+    ],
+    "problem": null
+  },
+  "workflow_mutation": {
+    "total": 20,
+    "killed": 19,
+    "survived": 1,
+    "no_tests": 0,
+    "timeout": 0,
+    "other": 0,
+    "score": 0.95,
+    "survivors": [
+      "shop.pricing.x_calculate_total__mutmut_6"
+    ],
+    "problem": null,
+    "functions": {
+      "shop.pricing.calculate_total": {
+        "total": 15,
+        "killed": 14,
+        "survived": 1,
+        "no_tests": 0,
+        "timeout": 0,
+        "other": 0,
+        "score": 0.9333,
+        "survivors": [
+          "shop.pricing.x_calculate_total__mutmut_6"
+        ],
+        "problem": null
+      },
+      "shop.pricing.apply_discount": {
+        "total": 5,
+        "killed": 5,
+        "survived": 0,
+        "no_tests": 0,
+        "timeout": 0,
+        "other": 0,
+        "score": 1.0,
+        "survivors": [],
+        "problem": null
+      }
+    },
+    "scope": [
+      "shop.pricing.calculate_total",
+      "shop.pricing.apply_discount"
+    ],
+    "scope_policy": "declared target and internal helpers; classes expand to defined methods"
+  },
+  "evaluation_fingerprint": "5c96ac7f862e39b6c0b39ca9a56e7aff013ef8818e5f8e91ad749e49eb2712e5",
+  "runtime_seconds": {
+    "tests": 0.21,
+    "coverage": 0.29,
+    "mutation": 1.12,
+    "total": 1.67
+  },
+  "environment": {
+    "python": "3.13.5",
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "mutmut": "3.10.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "workdir": null
+}

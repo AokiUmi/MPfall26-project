@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "over-mocking-llm-pipeline"
+version = "0.2.0"
+description = "Paired generation, self-review, and static detector-guided test repair"
+requires-python = ">=3.9"
+dependencies = ["over-mocking-detector>=0.2.0"]
+
+[project.optional-dependencies]
+bedrock = ["boto3>=1.40,<2"]
+
+[project.scripts]
+mock-test-pipeline = "llm_pipeline.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["llm_pipeline*"]

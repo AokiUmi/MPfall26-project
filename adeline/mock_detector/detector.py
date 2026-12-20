@@ -25,7 +25,7 @@ def qualify(name, aliases):
     return ".".join([aliases.get(first, first)] + rest)
 
 
-def imports(tree, module=None):
+def imports(tree, module=None, is_package=False):
     result = {}
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -34,7 +34,8 @@ def imports(tree, module=None):
         elif isinstance(node, ast.ImportFrom):
             base = node.module or ""
             if node.level and module:
-                parts = module.split(".")[:-node.level]
+                parts = module.split(".")
+                parts = parts[:max(0, len(parts) - node.level + int(is_package))]
                 base = ".".join(parts + ([base] if base else []))
             elif node.level:
                 continue
@@ -58,7 +59,9 @@ def source_index(root):
         if not parts:
             continue
         try:
-            index[".".join(parts)] = ast.parse(path.read_bytes(), filename=str(path))
+            parsed = ast.parse(path.read_bytes(), filename=str(path))
+            parsed._source_is_package = path.name == "__init__.py"
+            index[".".join(parts)] = parsed
         except (SyntaxError, ValueError):
             continue
     return index
@@ -74,11 +77,9 @@ def canonical(target, index):
         for cut in range(len(parts) - 1, 0, -1):
             module = ".".join(parts[:cut])
             if module in index:
-                aliases = imports(index[module], module)
+                aliases = imports(index[module], module, getattr(index[module], "_source_is_package", False))
                 suffix = ".".join(parts[cut:])
-                replacement = qualify(suffix, aliases)
-                if replacement == suffix:
-                    replacement = target
+                replacement = qualify(suffix, aliases) if parts[cut] in aliases else target
                 break
         if replacement == target:
             break
@@ -103,6 +104,7 @@ def analyze(path, targets=(), source_root=None, boundaries=()):
             self.scopes = [imports(ast.Module(body=[n for n in tree.body if isinstance(n, (ast.Import, ast.ImportFrom))], type_ignores=[]))]
             self.context = []
             self.fixtures = set()
+            self.monkeypatches = set()
 
         def visit_ClassDef(self, node):
             self.context.append(node.name)
@@ -111,6 +113,8 @@ def analyze(path, targets=(), source_root=None, boundaries=()):
 
         def visit_FunctionDef(self, node):
             previous = self.fixtures
+            previous_monkeypatches = self.monkeypatches
+            self.monkeypatches = previous_monkeypatches | ({a.arg for a in node.args.args + node.args.kwonlyargs} & {"monkeypatch"})
             self.fixtures = previous | ({a.arg for a in node.args.args + node.args.kwonlyargs} & MOCKER_FIXTURES)
             # Function imports apply throughout its body; control flow is not evaluated.
             self.scopes.append({**self.scopes[-1], **imports(node)})
@@ -119,14 +123,63 @@ def analyze(path, targets=(), source_root=None, boundaries=()):
             self.context.pop()
             self.scopes.pop()
             self.fixtures = previous
+            self.monkeypatches = previous_monkeypatches
 
         visit_AsyncFunctionDef = visit_FunctionDef
+
+        def is_monkeypatch(self, node):
+            name = dotted(node)
+            return bool(name and (name in self.monkeypatches or qualify(name, self.scopes[-1]) == "pytest.MonkeyPatch"))
+
+        def monkeypatch_constructor(self, node):
+            return isinstance(node, ast.Call) and (
+                qualify(dotted(node.func), self.scopes[-1]) == "pytest.MonkeyPatch"
+                or isinstance(node.func, ast.Attribute) and node.func.attr == "context" and self.is_monkeypatch(node.func.value))
+
+        def visit_Assign(self, node):
+            known = self.monkeypatch_constructor(node.value) or self.is_monkeypatch(node.value)
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    if known:
+                        self.monkeypatches.add(target.id)
+                    else:
+                        self.monkeypatches.discard(target.id)
+            self.generic_visit(node)
+
+        def visit_With(self, node):
+            previous = self.monkeypatches.copy()
+            for item in node.items:
+                if self.monkeypatch_constructor(item.context_expr) and isinstance(item.optional_vars, ast.Name):
+                    self.monkeypatches.add(item.optional_vars.id)
+            self.generic_visit(node)
+            self.monkeypatches = previous
 
         def visit_Call(self, node):
             raw = dotted(node.func)
             resolved = qualify(raw, self.scopes[-1])
             is_mocker = raw and raw.split(".")[0] in self.fixtures
             kind = None
+            if isinstance(node.func, ast.Attribute) and self.is_monkeypatch(node.func.value):
+                method = node.func.attr
+                kwargs = {k.arg: k.value for k in node.keywords if k.arg}
+                first = node.args[0] if node.args else kwargs.get("target" if method == "setattr" else "dic")
+                if method == "setattr":
+                    # setattr("pkg.name", replacement) or setattr(object, "name", replacement).
+                    literal = first.value if isinstance(first, ast.Constant) and isinstance(first.value, str) else None
+                    if literal:
+                        target = literal
+                    else:
+                        base = qualify(dotted(first), self.scopes[-1])
+                        attr = node.args[1] if len(node.args) > 1 else kwargs.get("name")
+                        attr = attr.value if isinstance(attr, ast.Constant) and isinstance(attr.value, str) else None
+                        if not dotted(first) or dotted(first).split(".")[0] not in self.scopes[-1]:
+                            base = None
+                        target = base + "." + attr if base and attr else None
+                    self.record(node, "monkeypatch.setattr", target)
+                elif method in {"setitem", "delitem"}:
+                    self.record(node, "dict", qualify(dotted(first), self.scopes[-1]))
+                elif method in {"setenv", "delenv"}:
+                    self.record(node, "dict", "os.environ")
             if resolved in PATCH or (is_mocker and raw.endswith(".patch") and raw.count(".") == 1):
                 kind = "patch"
             elif resolved in {p + ".object" for p in PATCH} or (is_mocker and raw.endswith(".patch.object") and raw.count(".") == 2):

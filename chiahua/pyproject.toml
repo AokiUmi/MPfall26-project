@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mp-eval"
+version = "0.1.0"
+description = "Benchmark cases and test evaluation (coverage + mutation score) for the over-mocking project"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+# Needed only to run chiahua/tests (the evaluator's own tests).
+dev = ["pytest==9.2.0", "pytest-cov==7.1.0", "mutmut==3.10.0"]
+
+[project.scripts]
+mp-eval = "mp_eval.evaluate:main"
+mp-eval-setup = "mp_eval.setup_repos:main"
+mp-eval-all = "mp_eval.run_all:main"
+
+[tool.setuptools]
+packages = ["mp_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

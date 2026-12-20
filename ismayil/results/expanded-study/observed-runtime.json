@@ -1,0 +1,12 @@
+{
+  "observed_at": "2026-12-20T06:49:04.273231+00:00",
+  "requested_docker_limits": {
+    "cpus": 3,
+    "memory_bytes": 3221225472
+  },
+  "observed_cgroup": {
+    "cpu_max": "200000 100000",
+    "memory_max_bytes": 8589934592
+  },
+  "interpretation": "Nested Docker reports requested HostConfig limits, while processes see the shared Cloud cgroup of two CPUs and 8 GiB. Treat dispatcher limits as requested, not verified per-container enforcement. No runtime settings were changed; all final suites use the same host and dispatcher policy."
+}

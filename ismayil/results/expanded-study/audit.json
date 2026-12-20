@@ -1,0 +1,109 @@
+{
+  "complete": true,
+  "mutation_metric_problems": [],
+  "all_mutation_scores_available": true,
+  "errors": [],
+  "cases": 30,
+  "reports": 270,
+  "scheduled_responses": 360,
+  "runtime_policy": {
+    "image_id": "sha256:bde51e4aaacf29e262f7aeb6021c6206dd192ece6762b360a298de24923a4583",
+    "cpus": 3.0,
+    "memory": "3g",
+    "parallel_suites": 3,
+    "network": "none"
+  },
+  "mutation_totals_by_case": {
+    "click-01": [
+      181
+    ],
+    "click-02": [
+      297
+    ],
+    "click-03": [
+      132
+    ],
+    "click-04": [
+      63
+    ],
+    "click-05": [
+      105
+    ],
+    "click-06": [
+      220
+    ],
+    "click-07": [
+      99
+    ],
+    "click-08": [
+      131
+    ],
+    "click-09": [
+      163
+    ],
+    "click-10": [
+      54
+    ],
+    "flask-01": [
+      30
+    ],
+    "flask-02": [
+      101
+    ],
+    "flask-03": [
+      43
+    ],
+    "flask-05": [
+      116
+    ],
+    "flask-06": [
+      35
+    ],
+    "flask-07": [
+      11
+    ],
+    "flask-08": [
+      53
+    ],
+    "flask-09": [
+      114
+    ],
+    "flask-10": [
+      58
+    ],
+    "flask-11": [
+      13
+    ],
+    "requests-01": [
+      90
+    ],
+    "requests-02": [
+      72
+    ],
+    "requests-03": [
+      225
+    ],
+    "requests-04": [
+      55
+    ],
+    "requests-05": [
+      114
+    ],
+    "requests-06": [
+      230
+    ],
+    "requests-07": [
+      20
+    ],
+    "requests-08": [
+      67
+    ],
+    "requests-09": [
+      91
+    ],
+    "requests-10": [
+      30
+    ]
+  },
+  "generation_source_unchanged": true
+}

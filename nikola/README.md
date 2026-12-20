@@ -239,4 +239,15 @@ The scorer prints the report to standard output. Add `> results.txt` to the comm
 Here, adding `OM002` catches the harmful discount mock and flags four legitimate pricing mocks. The detector found 9 of the 10 mock instances and returned a resolved target for 7. The demo excludes one final `uncertain` label from precision and recall. See the [saved demo results](demo_results.txt) and the [scoring script](score.py).
 
 ## Apply the same workflow to the benchmark
-TODO
+
+The expanded study uses independent reviews by Ismayil Abdullazade and Nikola Zadorozhny. The simulated demo above remains a demonstration and is excluded from study agreement and detector accuracy.
+
+Generate blinded packets with `ismayil/tools/prepare_annotations.py` after generation completes. Each reviewer receives the same test suites and source contracts, a separate blank label sheet, and an inventory sheet for recording that every suite was inspected, including suites with no replacements. The packet names hide the model, arm, repetition and detector output. Source code may still suggest a testing strategy, so this is procedural blinding rather than a guarantee that the condition cannot be inferred.
+
+Keep the private mapping and the other reviewer’s sheet out of the review packet. Reviewers independently enumerate all replacement instances before labeling them, so detector misses can enter the inventory. Do not use the detector export as the complete list of mocks. Lock and preserve the original sheets, reconcile instance inventories, then adjudicate label disagreements with reasons. Record inventory disagreements separately from label agreement.
+
+Use this scorer’s documented columns for the reconciled sheet. Preserve original `reviewer_a` and `reviewer_b` labels, fill the adjudicated `final_label`, and match detector findings only after independent review. Include `MISSED` for human-identified mocks without a matching detector finding. A detector-only finding adjudicated as `not_a_mock` must retain its detector rule, with both reviewer-label fields blank. Report uncertain labels, inventory exclusions and undefined metrics explicitly. No precision, recall, or agreement result should be claimed until real sheets have been completed.
+
+See the [expanded protocol](../ismayil/study/PROTOCOL.md) and [pipeline commands](../ismayil/README.md#run-the-expanded-study).
+
+The [reconciliation tool](../ismayil/tools/reconcile_annotations.py) checks that both inventories cover the complete sample, locks the inputs by hash, and prepares `adjudication.csv`. Original labels remain available even when only one reviewer found an instance. Report those inventory disagreements separately: Cohen’s kappa on jointly enumerated instances does not measure agreement about missed instances. Detector-only rows and unresolved target matches need manual adjudication before scoring.

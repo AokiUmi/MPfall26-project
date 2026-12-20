@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "requests_session_environment",
+      "kind": "benchmark",
+      "scope": "integration",
+      "repository_url": "https://github.com/psf/requests.git",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "repository_root": "../../../benchmarks/requests",
+      "source_root": "src",
+      "target": "requests.sessions.Session.merge_environment_settings",
+      "context_files": ["src/requests/sessions.py", "src/requests/utils.py"],
+      "context_symbols": {
+        "src/requests/sessions.py": ["merge_setting", "Session.__init__", "Session.merge_environment_settings"],
+        "src/requests/utils.py": ["get_environ_proxies", "should_bypass_proxies", "set_environ", "is_ipv4_address", "is_valid_cidr", "address_in_network"]
+      },
+      "boundaries": [],
+      "objective": "Exercise real Session.merge_environment_settings, merge_setting, and proxy-environment helpers together. Cover trust_env on/off, explicit versus environment versus session proxies, CA-bundle environment precedence, and stream/verify/cert session defaults. Isolate environment state using pytest monkeypatch fixtures; do not make network requests. Assert returned values and precedence, not mocked helper return values.",
+      "environment": "Python 3.12; pytest==8.3.5; install the pinned Requests checkout and its locked dependencies in a separate evaluation environment. Set PYTHONPATH to source_root. No network services required during evaluation. Full environment locking is still the benchmark owner's responsibility."
+    }
+  ]
+}

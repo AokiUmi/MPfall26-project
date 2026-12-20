@@ -1,0 +1,241 @@
+{
+  "case_id": "requests_session_environment",
+  "repository_url": "https://github.com/psf/requests.git",
+  "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+  "target": "requests.sessions.Session.merge_environment_settings",
+  "model": "us.moonshotai.kimi-k3.1",
+  "region": "us-east-2",
+  "reasoning": "max, documented model default",
+  "provider": "bedrock-converse-iam",
+  "pipeline_commit": "6643827",
+  "prompt_version": "1.1",
+  "manifest_sha256": "87e7732b142a7fd97944a54f2a4a50a4c58ff4ee22ec75042e7f62e78f2d9ed5",
+  "physical_calls": 4,
+  "logical_calls_per_arm": 2,
+  "benchmark_cases": 1,
+  "repetitions": 1,
+  "mutation_evaluation": "not_run",
+  "manual_annotation": "not_run",
+  "detected_patch_instances_in_all_stages": 0,
+  "evaluation": [
+    {
+      "arm": "A",
+      "tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "target_function_coverage": {
+        "covered_lines": 12,
+        "num_statements": 12,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 6,
+        "num_partial_branches": 0,
+        "covered_branches": 6,
+        "missing_branches": 0
+      },
+      "sessions_module_coverage": {
+        "covered_lines": 92,
+        "num_statements": 268,
+        "percent_covered": 30.555555555555557,
+        "percent_covered_display": "31",
+        "missing_lines": 176,
+        "excluded_lines": 0,
+        "num_branches": 92,
+        "num_partial_branches": 2,
+        "covered_branches": 18,
+        "missing_branches": 74
+      },
+      "artifact": "A.py",
+      "sha256": "2fe518a781c29b7624be433e8070003a594281a72d0aea1a797ad4c6bdfbb597"
+    },
+    {
+      "arm": "B",
+      "tests": 24,
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "target_function_coverage": {
+        "covered_lines": 12,
+        "num_statements": 12,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 6,
+        "num_partial_branches": 0,
+        "covered_branches": 6,
+        "missing_branches": 0
+      },
+      "sessions_module_coverage": {
+        "covered_lines": 92,
+        "num_statements": 268,
+        "percent_covered": 30.555555555555557,
+        "percent_covered_display": "31",
+        "missing_lines": 176,
+        "excluded_lines": 0,
+        "num_branches": 92,
+        "num_partial_branches": 2,
+        "covered_branches": 18,
+        "missing_branches": 74
+      },
+      "artifact": "B.py",
+      "sha256": "ec04397bf5917e0304d77995ac67c5c047f6698dbb2cd915d676ff53a304d27a"
+    },
+    {
+      "arm": "C",
+      "tests": 25,
+      "passed": 25,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "target_function_coverage": {
+        "covered_lines": 12,
+        "num_statements": 12,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 0,
+        "num_branches": 6,
+        "num_partial_branches": 0,
+        "covered_branches": 6,
+        "missing_branches": 0
+      },
+      "sessions_module_coverage": {
+        "covered_lines": 92,
+        "num_statements": 268,
+        "percent_covered": 30.555555555555557,
+        "percent_covered_display": "31",
+        "missing_lines": 176,
+        "excluded_lines": 0,
+        "num_branches": 92,
+        "num_partial_branches": 2,
+        "covered_branches": 18,
+        "missing_branches": 74
+      },
+      "artifact": "C.py",
+      "sha256": "eede4a725687a23b9dd0976c9d4bea2c761d63586ce3d2339ee444304dfcbf01"
+    }
+  ],
+  "cost": {
+    "rates_per_million": {
+      "input": 4.4,
+      "output": 22,
+      "cache_read": 0.22,
+      "cache_write": 5.5
+    },
+    "requests": [
+      {
+        "stage": "model_00/requests_session_environment/rep_000/A/round_01",
+        "usage": {
+          "inputTokens": 7,
+          "outputTokens": 14510,
+          "totalTokens": 18375,
+          "cacheReadInputTokens": 3858,
+          "cacheWriteInputTokens": 0
+        },
+        "estimated_cost_usd": 0.32009956
+      },
+      {
+        "stage": "model_00/requests_session_environment/rep_000/B/round_01",
+        "usage": {
+          "inputTokens": 7,
+          "outputTokens": 10525,
+          "totalTokens": 16595,
+          "cacheReadInputTokens": 292,
+          "cacheWriteInputTokens": 5771
+        },
+        "estimated_cost_usd": 0.26338554
+      },
+      {
+        "stage": "model_00/requests_session_environment/rep_000/C/round_01",
+        "usage": {
+          "inputTokens": 7,
+          "outputTokens": 8532,
+          "totalTokens": 14694,
+          "cacheReadInputTokens": 292,
+          "cacheWriteInputTokens": 5863
+        },
+        "estimated_cost_usd": 0.22004554
+      },
+      {
+        "stage": "model_00/requests_session_environment/rep_000/initial/round_00",
+        "usage": {
+          "inputTokens": 7,
+          "outputTokens": 12340,
+          "totalTokens": 16205,
+          "cacheReadInputTokens": 3858,
+          "cacheWriteInputTokens": 0
+        },
+        "estimated_cost_usd": 0.27235956
+      }
+    ],
+    "comparison_cost_usd": 1.0758902,
+    "development_cost_before_comparison_usd": 0.66118436,
+    "estimated_kimi_total_usd": 2.0329211,
+    "not_an_aws_invoice": true,
+    "controlled_repair_check_usd": 0.29584654
+  },
+  "controlled_repair_check": {
+    "purpose": "Controlled repair integration check",
+    "elapsed_seconds": 71.01317185500011,
+    "before_OM001": 1,
+    "after_OM001": 0,
+    "after_errors": [],
+    "usage": {
+      "inputTokens": 7,
+      "outputTokens": 12463,
+      "totalTokens": 16683,
+      "cacheReadInputTokens": 292,
+      "cacheWriteInputTokens": 3921
+    },
+    "estimated_cost_usd": 0.29584654,
+    "evaluation_status": "completed",
+    "evaluation": [
+      {
+        "test_suite": "seed",
+        "production_source": "real",
+        "exit_code": 0,
+        "tests": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1
+      },
+      {
+        "test_suite": "seed",
+        "production_source": "fault",
+        "exit_code": 0,
+        "tests": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1
+      },
+      {
+        "test_suite": "repaired",
+        "production_source": "real",
+        "exit_code": 0,
+        "tests": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 13
+      },
+      {
+        "test_suite": "repaired",
+        "production_source": "fault",
+        "exit_code": 1,
+        "tests": 13,
+        "failed": 9,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 4
+      }
+    ]
+  }
+}

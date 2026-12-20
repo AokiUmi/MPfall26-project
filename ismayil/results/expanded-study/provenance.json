@@ -1,0 +1,38 @@
+{
+  "model": "us.moonshotai.kimi-k3.1",
+  "region": "us-east-2",
+  "repetitions": 3,
+  "max_output_tokens": 32768,
+  "manifest_sha256": "79413382d3a74e6708763eba1937a2e30e41133160b6bd8fc17e9224c31fa7f7",
+  "source_sha256": {
+    "budget.py": "6c2f6ffc9f7c7e76c2c8d78601cd7d21a93c549bd6424ce9c551bf5edfb24028",
+    "__init__.py": "c33ee2e5efae94ca87ba7d048c702d32769b16232f4f699c2e4687dc14698013",
+    "pacing.py": "ca9753c1e5c3aa2988ae9facf0f1855724651f0200699d146100357b17de807a",
+    "runner.py": "aa8d56e8ac209128933965c28200afa96d3619b7628193cbe1d4e8322592ba18",
+    "manifest.py": "110b4a69c3d231b22b60fc19eea5bae0133798ee06d0e4b12406dfc3724734e0",
+    "replay.py": "f30b113374a49d3322ae346532c786f6bd0913cd88b7e0023855d50d630a7a0d",
+    "prompts.py": "410c7a4e9780b0d89b17613ec32f1aa8fafb3f2e8602937bfd8661cc16f71491",
+    "handoff.py": "29afc3382ff623b35226474c6ec2c90e64996681af2200104eced94927b59e6a",
+    "providers.py": "7a8db908d95a5b26fc6534465486b54ea56bc9b102fe94d5258fc7e1dca0fca6",
+    "study.py": "6706554af2003a12fd724b66e1e8fc2a6ee70657c15cf155335da8444f1a5e41",
+    "__main__.py": "56a653134a6273858d9057ebb8db5fb25b7d78eabed8d3d0c0dc0a8deda13ff6"
+  },
+  "design": "Paired A/B/C; shared initial; one revision; fixed final; no execution feedback; 3 arms per case/rep",
+  "evaluator_commit": "9a00e5cfd511ec05e3c66788f01b25972178f388",
+  "generation_completion": {
+    "responses": 360,
+    "end_turn_responses": 360,
+    "syntactically_valid_stages": 359,
+    "syntactically_invalid_stages": [
+      {
+        "case": "requests-04",
+        "repetition": 1,
+        "arm": "initial",
+        "round": 0
+      }
+    ]
+  },
+  "analysis_source_sha256": "319885011acb6797c184c85fb6aa3d395ce4e1470213c5583603ab394df8f7c2",
+  "human_review_status": "Pending real independent reviews and adjudication. Private Q mapping is intentionally excluded.",
+  "raw_artifacts": "Preserved in the Cloud workspace under work/study/kimi-corrected-30x3 and work/study/corrected-evaluation. These aggregate exports do not contain the blinded packet mapping."
+}

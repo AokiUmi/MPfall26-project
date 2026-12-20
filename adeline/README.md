@@ -54,6 +54,8 @@ Exit code is 0 by default, including when findings exist; 2 means an input or pa
 2. Add failing regression cases before extending resolution or rules.
 3. Agree on harmful-mock labels before changing OM002 from a review candidate into an experimental prediction.
 
-Supported forms include `patch`, `patch.object`, `patch.multiple`, and `patch.dict`, with common unittest.mock aliases and standard pytest-mock fixtures. Explicit source import bindings are followed.
+Supported forms include `patch`, `patch.object`, `patch.multiple`, and `patch.dict`, with common unittest.mock aliases and standard pytest-mock fixtures. Version 0.2 also recognizes pytest `monkeypatch.setattr` in string and object forms, dictionary/environment updates, `MonkeyPatch()` constructors, and common context-manager aliases. Explicit import bindings and package-relative re-exports are followed, including boundary names reached through project modules.
+
+Line and column numbers are one-based and identify the start of the replacement call. Dictionary and environment changes remain state-review candidates unless an explicit boundary applies; they are not automatically harmful mocks. Arbitrary objects with a method named `setattr` are not treated as pytest patchers.
 
 This version does not analyze control flow, assertions, or call graphs. Name shadowing, dynamic targets, custom fixture aliases, star imports, relative test imports, and package re-exports may not resolve correctly. Unparseable source files are skipped during indexing. An internal mock is not automatically harmful, and a configured boundary is not independently verified. Benchmark accuracy has not been measured yet.

@@ -1,0 +1,109 @@
+{
+  "detector_version": "0.2.0",
+  "source_code_sha256": "77a89b3f0d2b87cab2ff3b78461120f3311f79dce253397143f13420cc36a56f",
+  "purpose": "Controlled evaluator/detector regression, not independent human annotations or natural benchmark evidence",
+  "reports": {
+    "real": [
+      {
+        "file": "real.py",
+        "line": 8,
+        "column": 2,
+        "test": "test_sums_price_times_quantity",
+        "syntax": "patch",
+        "target": "shop.pricing.fetch_price",
+        "resolved_target": "shop.pricing.fetch_price",
+        "rule_id": "BOUNDARY",
+        "status": "allowed",
+        "severity": "info",
+        "message": "Target matches an explicitly configured boundary prefix.",
+        "suggestion": "Check that assertions still exercise the intended application logic."
+      },
+      {
+        "file": "real.py",
+        "line": 12,
+        "column": 2,
+        "test": "test_applies_discount",
+        "syntax": "patch",
+        "target": "shop.pricing.fetch_price",
+        "resolved_target": "shop.pricing.fetch_price",
+        "rule_id": "BOUNDARY",
+        "status": "allowed",
+        "severity": "info",
+        "message": "Target matches an explicitly configured boundary prefix.",
+        "suggestion": "Check that assertions still exercise the intended application logic."
+      },
+      {
+        "file": "real.py",
+        "line": 19,
+        "column": 2,
+        "test": "test_quantity_one_is_allowed",
+        "syntax": "patch",
+        "target": "shop.pricing.fetch_price",
+        "resolved_target": "shop.pricing.fetch_price",
+        "rule_id": "BOUNDARY",
+        "status": "allowed",
+        "severity": "info",
+        "message": "Target matches an explicitly configured boundary prefix.",
+        "suggestion": "Check that assertions still exercise the intended application logic."
+      }
+    ],
+    "mocked": [
+      {
+        "file": "mocked.py",
+        "line": 8,
+        "column": 2,
+        "test": "test_sums_price_times_quantity",
+        "syntax": "patch",
+        "target": "shop.pricing.fetch_price",
+        "resolved_target": "shop.pricing.fetch_price",
+        "rule_id": "BOUNDARY",
+        "status": "allowed",
+        "severity": "info",
+        "message": "Target matches an explicitly configured boundary prefix.",
+        "suggestion": "Check that assertions still exercise the intended application logic."
+      },
+      {
+        "file": "mocked.py",
+        "line": 12,
+        "column": 2,
+        "test": "test_applies_discount",
+        "syntax": "patch",
+        "target": "shop.pricing.fetch_price",
+        "resolved_target": "shop.pricing.fetch_price",
+        "rule_id": "BOUNDARY",
+        "status": "allowed",
+        "severity": "info",
+        "message": "Target matches an explicitly configured boundary prefix.",
+        "suggestion": "Check that assertions still exercise the intended application logic."
+      },
+      {
+        "file": "mocked.py",
+        "line": 19,
+        "column": 2,
+        "test": "test_quantity_one_is_allowed",
+        "syntax": "patch",
+        "target": "shop.pricing.fetch_price",
+        "resolved_target": "shop.pricing.fetch_price",
+        "rule_id": "BOUNDARY",
+        "status": "allowed",
+        "severity": "info",
+        "message": "Target matches an explicitly configured boundary prefix.",
+        "suggestion": "Check that assertions still exercise the intended application logic."
+      },
+      {
+        "file": "mocked.py",
+        "line": 30,
+        "column": 5,
+        "test": "replace_helper",
+        "syntax": "monkeypatch.setattr",
+        "target": "shop.pricing.apply_discount",
+        "resolved_target": "shop.pricing.apply_discount",
+        "rule_id": "OM002",
+        "status": "review",
+        "severity": "medium",
+        "message": "A project-internal target is mocked; static analysis cannot establish whether bypassing it is harmful.",
+        "suggestion": "Review whether this helper contains logic the test should exercise; retain legitimate boundary mocks."
+      }
+    ]
+  }
+}

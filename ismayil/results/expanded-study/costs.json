@@ -1,0 +1,22 @@
+{
+  "usage": {
+    "inputTokens": 2520,
+    "outputTokens": 4112754,
+    "cacheReadInputTokens": 758018,
+    "cacheWriteInputTokens": 831663
+  },
+  "new_usage": {
+    "inputTokens": 1897,
+    "outputTokens": 3236759,
+    "cacheReadInputTokens": 637918,
+    "cacheWriteInputTokens": 663810
+  },
+  "reused_responses": 89,
+  "estimated_usd": 75.008342,
+  "equivalent_usd": 95.232586,
+  "pricing": "Kimi US Standard; excludes transport failures with unknown billing",
+  "development_known_usd": 20.964712,
+  "correction_pilot_new_usd": 0.22466356,
+  "total_known_this_expansion_usd": 96.19771755999999,
+  "unknown_billing": "Three interrupted requests in the retired development run; estimates are token accounting, not an AWS invoice. Earlier one-case pilot charges are separate."
+}

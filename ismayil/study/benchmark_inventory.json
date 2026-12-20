@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.0",
+  "cases": 30,
+  "unique_functions": 99,
+  "multi_file_cases": 13,
+  "benchmark_definition_sha256": "aee2f6c6a6ac3e999f8a922a9413908060de718a7c00061f6203077f3e1855f6",
+  "inventory": [
+    {
+      "case_id": "flask-01",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.config.Config.from_file",
+      "declared_functions": [
+        {
+          "target": "flask.config.Config.from_file",
+          "file": "src/flask/config.py"
+        },
+        {
+          "target": "flask.config.Config.from_mapping",
+          "file": "src/flask/config.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-02",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.cli.locate_app",
+      "declared_functions": [
+        {
+          "target": "flask.cli.locate_app",
+          "file": "src/flask/cli.py"
+        },
+        {
+          "target": "flask.cli.find_best_app",
+          "file": "src/flask/cli.py"
+        },
+        {
+          "target": "flask.cli.find_app_by_string",
+          "file": "src/flask/cli.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-03",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.config.Config.from_pyfile",
+      "declared_functions": [
+        {
+          "target": "flask.config.Config.from_pyfile",
+          "file": "src/flask/config.py"
+        },
+        {
+          "target": "flask.config.Config.from_object",
+          "file": "src/flask/config.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-05",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.cli.ScriptInfo.load_app",
+      "declared_functions": [
+        {
+          "target": "flask.cli.ScriptInfo.load_app",
+          "file": "src/flask/cli.py"
+        },
+        {
+          "target": "flask.cli.prepare_import",
+          "file": "src/flask/cli.py"
+        },
+        {
+          "target": "flask.cli.locate_app",
+          "file": "src/flask/cli.py"
+        },
+        {
+          "target": "flask.helpers.get_debug_flag",
+          "file": "src/flask/helpers.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-06",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.sessions.SecureCookieSessionInterface.open_session",
+      "declared_functions": [
+        {
+          "target": "flask.sessions.SecureCookieSessionInterface.open_session",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SecureCookieSessionInterface.get_signing_serializer",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_name",
+          "file": "src/flask/sessions.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-07",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.config.Config.get_namespace",
+      "declared_functions": [
+        {
+          "target": "flask.config.Config.get_namespace",
+          "file": "src/flask/config.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-08",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.app.Flask.handle_user_exception",
+      "declared_functions": [
+        {
+          "target": "flask.app.Flask.handle_user_exception",
+          "file": "src/flask/app.py"
+        },
+        {
+          "target": "flask.sansio.app.App.trap_http_exception",
+          "file": "src/flask/sansio/app.py"
+        },
+        {
+          "target": "flask.app.Flask.handle_http_exception",
+          "file": "src/flask/app.py"
+        },
+        {
+          "target": "flask.sansio.app.App._find_error_handler",
+          "file": "src/flask/sansio/app.py"
+        },
+        {
+          "target": "flask.app.Flask.ensure_sync",
+          "file": "src/flask/app.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-09",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.sessions.SecureCookieSessionInterface.save_session",
+      "declared_functions": [
+        {
+          "target": "flask.sessions.SecureCookieSessionInterface.save_session",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_name",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_domain",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_path",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_secure",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_partitioned",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_samesite",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_cookie_httponly",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.should_set_cookie",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SessionInterface.get_expiration_time",
+          "file": "src/flask/sessions.py"
+        },
+        {
+          "target": "flask.sessions.SecureCookieSessionInterface.get_signing_serializer",
+          "file": "src/flask/sessions.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-01",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.types.Path.convert",
+      "declared_functions": [
+        {
+          "target": "click.types.Path.convert",
+          "file": "src/click/types.py"
+        },
+        {
+          "target": "click.types.Path.coerce_path_result",
+          "file": "src/click/types.py"
+        },
+        {
+          "target": "click.types.ParamType.fail",
+          "file": "src/click/types.py"
+        },
+        {
+          "target": "click.utils.format_filename",
+          "file": "src/click/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-02",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.types.File.convert",
+      "declared_functions": [
+        {
+          "target": "click.types.File.convert",
+          "file": "src/click/types.py"
+        },
+        {
+          "target": "click.types.File.resolve_lazy_flag",
+          "file": "src/click/types.py"
+        },
+        {
+          "target": "click._compat.open_stream",
+          "file": "src/click/_compat.py"
+        },
+        {
+          "target": "click.utils._LazyFile.__init__",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.__getattr__",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.__repr__",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.open",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.close",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.close_intelligently",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.__enter__",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.__exit__",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils._LazyFile.__iter__",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.utils.format_filename",
+          "file": "src/click/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-03",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.termui.confirm",
+      "declared_functions": [
+        {
+          "target": "click.termui.confirm",
+          "file": "src/click/termui.py"
+        },
+        {
+          "target": "click.termui._build_prompt",
+          "file": "src/click/termui.py"
+        },
+        {
+          "target": "click.termui._readline_prompt",
+          "file": "src/click/termui.py"
+        },
+        {
+          "target": "click.utils.echo",
+          "file": "src/click/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-04",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.core.Parameter.consume_value",
+      "declared_functions": [
+        {
+          "target": "click.core.Parameter.consume_value",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Parameter.value_from_envvar",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Context.lookup_default",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Parameter.get_default",
+          "file": "src/click/core.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-05",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.core.Group.resolve_command",
+      "declared_functions": [
+        {
+          "target": "click.core.Group.resolve_command",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Group.get_command",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Command.parse_args",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.utils.make_str",
+          "file": "src/click/utils.py"
+        },
+        {
+          "target": "click.parser._split_opt",
+          "file": "src/click/parser.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-06",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.formatting.wrap_text",
+      "declared_functions": [
+        {
+          "target": "click.formatting.wrap_text",
+          "file": "src/click/formatting.py"
+        },
+        {
+          "target": "click._textwrap.TextWrapper._handle_long_word",
+          "file": "src/click/_textwrap.py"
+        },
+        {
+          "target": "click._textwrap.TextWrapper._wrap_chunks",
+          "file": "src/click/_textwrap.py"
+        },
+        {
+          "target": "click._textwrap.TextWrapper.extra_indent",
+          "file": "src/click/_textwrap.py"
+        },
+        {
+          "target": "click._textwrap.TextWrapper.indent_only",
+          "file": "src/click/_textwrap.py"
+        },
+        {
+          "target": "click._compat.term_len",
+          "file": "src/click/_compat.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-10",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.app.Flask.full_dispatch_request",
+      "declared_functions": [
+        {
+          "target": "flask.app.Flask.full_dispatch_request",
+          "file": "src/flask/app.py"
+        },
+        {
+          "target": "flask.app.Flask.preprocess_request",
+          "file": "src/flask/app.py"
+        },
+        {
+          "target": "flask.app.Flask.dispatch_request",
+          "file": "src/flask/app.py"
+        },
+        {
+          "target": "flask.app.Flask.finalize_request",
+          "file": "src/flask/app.py"
+        }
+      ]
+    },
+    {
+      "case_id": "flask-11",
+      "repo": "flask",
+      "revision": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+      "target": "flask.app.Flask.preprocess_request",
+      "declared_functions": [
+        {
+          "target": "flask.app.Flask.preprocess_request",
+          "file": "src/flask/app.py"
+        },
+        {
+          "target": "flask.app.Flask.ensure_sync",
+          "file": "src/flask/app.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-07",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.core.Command.main",
+      "declared_functions": [
+        {
+          "target": "click.core.Command.main",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Command.make_context",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Command.invoke",
+          "file": "src/click/core.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-08",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.core.Group.invoke",
+      "declared_functions": [
+        {
+          "target": "click.core.Group.invoke",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Group.resolve_command",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Command.invoke",
+          "file": "src/click/core.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-09",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.testing.CliRunner.invoke",
+      "declared_functions": [
+        {
+          "target": "click.testing.CliRunner.invoke",
+          "file": "src/click/testing.py"
+        },
+        {
+          "target": "click.testing.CliRunner.isolation",
+          "file": "src/click/testing.py"
+        },
+        {
+          "target": "click.core.Command.main",
+          "file": "src/click/core.py"
+        }
+      ]
+    },
+    {
+      "case_id": "click-10",
+      "repo": "click",
+      "revision": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "target": "click.core.Context.invoke",
+      "declared_functions": [
+        {
+          "target": "click.core.Context.invoke",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Context._make_sub_context",
+          "file": "src/click/core.py"
+        },
+        {
+          "target": "click.core.Parameter.get_default",
+          "file": "src/click/core.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-01",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.sessions.Session.prepare_request",
+      "declared_functions": [
+        {
+          "target": "requests.sessions.Session.prepare_request",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.sessions.merge_setting",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.models.PreparedRequest.prepare",
+          "file": "src/requests/models.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-02",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.sessions.Session.merge_environment_settings",
+      "declared_functions": [
+        {
+          "target": "requests.sessions.Session.merge_environment_settings",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.sessions.merge_setting",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.utils.get_environ_proxies",
+          "file": "src/requests/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-03",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.sessions.SessionRedirectMixin.resolve_redirects",
+      "declared_functions": [
+        {
+          "target": "requests.sessions.SessionRedirectMixin.resolve_redirects",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.sessions.SessionRedirectMixin.get_redirect_target",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.sessions.SessionRedirectMixin.rebuild_method",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.sessions.SessionRedirectMixin.rebuild_proxies",
+          "file": "src/requests/sessions.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-04",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+      "declared_functions": [
+        {
+          "target": "requests.sessions.SessionRedirectMixin.rebuild_auth",
+          "file": "src/requests/sessions.py"
+        },
+        {
+          "target": "requests.sessions.SessionRedirectMixin.should_strip_auth",
+          "file": "src/requests/sessions.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-05",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.models.PreparedRequest.prepare_url",
+      "declared_functions": [
+        {
+          "target": "requests.models.PreparedRequest.prepare_url",
+          "file": "src/requests/models.py"
+        },
+        {
+          "target": "requests.models.RequestEncodingMixin._encode_params",
+          "file": "src/requests/models.py"
+        },
+        {
+          "target": "requests.utils.requote_uri",
+          "file": "src/requests/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-06",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.models.PreparedRequest.prepare_body",
+      "declared_functions": [
+        {
+          "target": "requests.models.PreparedRequest.prepare_body",
+          "file": "src/requests/models.py"
+        },
+        {
+          "target": "requests.models.PreparedRequest.prepare_content_length",
+          "file": "src/requests/models.py"
+        },
+        {
+          "target": "requests.models.RequestEncodingMixin._encode_params",
+          "file": "src/requests/models.py"
+        },
+        {
+          "target": "requests.models.RequestEncodingMixin._encode_files",
+          "file": "src/requests/models.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-07",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.models.PreparedRequest.prepare_headers",
+      "declared_functions": [
+        {
+          "target": "requests.models.PreparedRequest.prepare_headers",
+          "file": "src/requests/models.py"
+        },
+        {
+          "target": "requests.utils.check_header_validity",
+          "file": "src/requests/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-08",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.models.Response.json",
+      "declared_functions": [
+        {
+          "target": "requests.models.Response.json",
+          "file": "src/requests/models.py"
+        },
+        {
+          "target": "requests.utils.guess_json_utf",
+          "file": "src/requests/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-09",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.utils.resolve_proxies",
+      "declared_functions": [
+        {
+          "target": "requests.utils.resolve_proxies",
+          "file": "src/requests/utils.py"
+        },
+        {
+          "target": "requests.utils.get_environ_proxies",
+          "file": "src/requests/utils.py"
+        },
+        {
+          "target": "requests.utils.should_bypass_proxies",
+          "file": "src/requests/utils.py"
+        }
+      ]
+    },
+    {
+      "case_id": "requests-10",
+      "repo": "requests",
+      "revision": "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+      "target": "requests.utils.unquote_unreserved",
+      "declared_functions": [
+        {
+          "target": "requests.utils.unquote_unreserved",
+          "file": "src/requests/utils.py"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+boto3==1.45.5
+botocore==1.45.5
+iniconfig==2.3.1
+jmespath==1.1.0
+packaging==26.4
+pluggy==1.7.0
+pytest==8.3.5
+python-dateutil==4.0.0
+s3transfer==0.19.4
+tzdata==2026.6
+urllib3==2.8.1

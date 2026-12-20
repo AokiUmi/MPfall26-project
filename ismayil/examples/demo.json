@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "cases": [
+    {
+      "id": "checkout_multimodule_demo",
+      "kind": "demo",
+      "scope": "integration",
+      "repository_root": "demo_project",
+      "source_root": ".",
+      "target": "store.checkout.checkout_total",
+      "context_files": ["store/checkout.py", "store/pricing.py"],
+      "boundaries": ["store.pricing.fetch_price"],
+      "objective": "Exercise real checkout and membership pricing logic together, including quantity validation, members, guests, and multiple quantities.",
+      "environment": "Python 3.9+, pytest; PYTHONPATH must include source_root"
+    }
+  ]
+}
