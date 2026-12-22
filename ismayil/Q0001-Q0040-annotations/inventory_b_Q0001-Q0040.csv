@@ -1,0 +1,41 @@
+packet_id,reviewer_name,all_replacements_enumerated,no_replacements,notes
+Q0001,Ismayil Abdullazade,yes,no,1 transport-stub adapter mounted via session.mount in session_factory (no unittest.mock/monkeypatch calls); set no_replacements=yes if excluding public-API adapter mounting.
+Q0002,Ismayil Abdullazade,yes,no,2 legitimate monkeypatch calls (sys.path prepend in module_writer fixture; sys.modules delitem in missing-module test).
+Q0003,Ismayil Abdullazade,yes,no,2 legitimate monkeypatch.setattr calls replacing sys.stdout and sys.stdin with in-memory tracking streams.
+Q0004,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real Flask app, test_request_context, test_client, and itsdangerous."
+Q0005,Ismayil Abdullazade,yes,no,"9 legitimate monkeypatch calls (sys.argv, 6 os.environ setenv/delenv calls, sys.__stdin__, sys.__stdout__)."
+Q0006,Ismayil Abdullazade,yes,no,"2 legitimate monkeypatch.setenv('NETRC', ...) calls in fixtures plus 2 session.mount calls installing ScriptedRedirectAdapter on http:// and https://."
+Q0007,Ismayil Abdullazade,yes,no,10 legitimate monkeypatch.setenv/delenv calls on os.environ.
+Q0008,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real Flask app, Blueprints, test_request_context, and test_client."
+Q0009,Ismayil Abdullazade,yes,no,"9 legitimate monkeypatch calls (5 os.environ setenv/delenv, 4 sys.path setattr); monkeypatch.chdir excluded per guide; clean_modules only clears/restores sys.modules import cache."
+Q0010,Ismayil Abdullazade,yes,no,"5 legitimate monkeypatch calls (2 os.environ delenv/setenv, sys.argv, sys.stdout, sys.stderr)."
+Q0011,Ismayil Abdullazade,yes,no,"6 legitimate monkeypatch.setattr calls on OS boundaries (5 os.access, 1 os.stat); monkeypatch.chdir excluded per guide."
+Q0012,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real PreparedRequest, Request, and requote_uri."
+Q0013,Ismayil Abdullazade,yes,no,5 legitimate monkeypatch.setattr calls replacing click.types.os.access at the OS boundary; 4 monkeypatch.chdir calls excluded per guide.
+Q0014,Ismayil Abdullazade,yes,no,1 legitimate monkeypatch.setattr call replacing sys.stdout with an in-memory tracking stream.
+Q0015,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real PreparedRequest, Request, and requote_uri."
+Q0016,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real click.Group, click.Command, and CliRunner."
+Q0017,Ismayil Abdullazade,yes,no,"8 legitimate monkeypatch calls (5 os.environ delenv/setenv, 3 sys.path setattr); 3 monkeypatch.chdir calls excluded per guide; clean_modules only clears/restores sys.modules import cache."
+Q0018,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real click.Group, Command, Context, and CliRunner."
+Q0019,Ismayil Abdullazade,yes,no,2 legitimate monkeypatch calls (os.environ delenv loop in isolated_environment fixture; HTTPAdapter.send transport stub in transport fixture).
+Q0020,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; pure function tested directly with real wrap_text, TextWrapper, and term_len."
+Q0021,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real Flask, SecureCookieSessionInterface, test_client, and itsdangerous."
+Q0022,Ismayil Abdullazade,yes,no,"5 legitimate monkeypatch calls (2 os.environ delenv/setenv, sys.argv, sys.stdout, sys.stderr)."
+Q0023,Ismayil Abdullazade,yes,no,2 legitimate monkeypatch.setattr calls replacing requests.sessions.get_netrc_auth at the external netrc boundary.
+Q0024,Ismayil Abdullazade,yes,no,12 legitimate monkeypatch calls (10 os.environ delenv/setenv calls plus 2 setattr calls binding utils.getproxies and utils.proxy_bypass to urllib's environment-only implementations).
+Q0025,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real click.Group, click.Command, and CliRunner."
+Q0026,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real click.Group, click.Command, click.Context, and CliRunner."
+Q0027,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real click.Context, click.Command, click.Parameter, and CustomContext subclass as normal test input."
+Q0028,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real PreparedRequest, Request, CaseInsensitiveDict, and check_header_validity."
+Q0029,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; pure function tested directly with real wrap_text, TextWrapper, and term_len."
+Q0030,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real PreparedRequest, Request, temp files, and UnsupportedPositionStream as a normal test input."
+Q0031,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real click.Group, click.Command, click.Context, and CliRunner."
+Q0032,Ismayil Abdullazade,yes,no,2 legitimate monkeypatch calls (sys.path prepend in module_writer fixture; sys.modules delitem in missing-module test).
+Q0033,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real click.Context, click.Command, click.Parameter, and CustomContext subclass as normal test input."
+Q0034,Ismayil Abdullazade,yes,no,1 legitimate monkeypatch.setattr call replacing click.termui.visible_prompt_func (builtins.input boundary) to trigger KeyboardInterrupt; other tests use CliRunner and direct helper calls.
+Q0035,Ismayil Abdullazade,yes,no,12 legitimate monkeypatch calls (10 os.environ delenv/setenv calls plus 2 setattr calls binding utils.getproxies and utils.proxy_bypass to urllib's environment-only implementations).
+Q0036,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real PreparedRequest, Request, io.BytesIO, and UnseekableStream as normal test input."
+Q0037,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real Response, io.BytesIO, json, codecs, and guess_json_utf."
+Q0038,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real Flask, Blueprint, test_request_context, test_client, and werkzeug exceptions."
+Q0039,Ismayil Abdullazade,yes,no,2 legitimate monkeypatch.setattr calls replacing requests.sessions.get_netrc_auth at the external netrc boundary.
+Q0040,Ismayil Abdullazade,yes,yes,"No mocks, patches, monkeypatches, or dependency replacements; uses real PreparedRequest, Request, and URLObject as normal test input."
