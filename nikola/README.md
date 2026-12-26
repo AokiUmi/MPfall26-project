@@ -8,9 +8,9 @@ A mock is a stand-in used in a test. A mock lets a test replace a real part of t
 
 | Label | When to use it |
 | --- | --- |
-| `harmful` | The mock replaces the function being tested or supplies a result that the test was meant to get from real application logic. For example, a test patches the discount calculator to return five dollars and then claims to verify the membership discount. |
-| `legitimate` | The mock sets up the scenario or stands in for a dependency while the behavior being checked still runs. A fake price can provide input to the real total calculation. Setting an empty discount table can exercise the real behavior when no discounts are configured. |
-| `uncertain` | The test and available source leave a question that changes the label. For example, the environment determines which helper is patched, and that environment setting is unknown. Record what information would let you decide. |
+| `legitimate` | The mock replaces a dependency or controls the execution environment while preserving the logic under test. |
+| `harmful` | The mock bypasses application logic that the test is intended to verify. |
+| `uncertain` | The available information is insufficient to determine whether the mock is harmful. |
 
 1. Read the test name, its assertions, and the code it calls to identify what it claims to check.
 2. Find the object, function, or state the patch actually changes.
@@ -177,9 +177,81 @@ with patch("checkout.fetch_price", new=Mock(return_value=20)):
 
 The patch uses the `Mock(...)` object as its replacement. Together they give you one row for `checkout.fetch_price`.
 
+<!-- end of labeling guide -->
+
+## Human review of Q0001–Q0040
+
+I (Nikola) and Ismayil independently reviewed 40 blinded test suites. The packet IDs hide the model, study arm, repetition, and detector output. Each reviewer counted replacement sites and recorded a reason for each label before the inventories were reconciled. A loop or parameterized test can execute the same site repeatedly. Record that site once and keep track of any differences in what the replacement bypasses. Ordinary test inputs, real temporary files, and working-directory changes alone are test setup. See the [study protocol](../ismayil/study/PROTOCOL.md) and [packet generator](../ismayil/tools/prepare_annotations.py).
+
+| File | Contents |
+| --- | --- |
+| [Reviewer A](review/Q0001-Q0040/reviewer_a.csv) and [Reviewer B](review/Q0001-Q0040/reviewer_b.csv) | Independent labels and reasons |
+| [Inventory A](review/Q0001-Q0040/inventory_a.csv) and [Inventory B](review/Q0001-Q0040/inventory_b.csv) | Reviewed suites, including those with zero replacements |
+| [Combined annotations](review/Q0001-Q0040/annotation_file.csv) | Every mock found by either reviewer, with the labels and reasons they supplied |
+| [Original packets](review/Q0001-Q0040/packets) | Test suites and contracts specifying the target, boundaries, and source revision |
+| [Source licenses](review/Q0001-Q0040/THIRD_PARTY_LICENSES) | License notices for the packet source excerpts |
+
+The combined sheet is the union of the two independent sheets. Match records by packet ID, line, column, and patch target. Reviewer A found 102 sites and Reviewer B found 100. They found 99 sites in common and agreed on all 99 labels. The four sites found by just one reviewer keep that reviewer’s label. All 103 are legitimate. If reviewers disagree on a label in a future sample, record their decision by hand before scoring.
+
+## Run the detector on the review packets
+
+If you need the pinned source checkouts, run these commands from the repository root. The scanner checks each revision against its packet contract. The original static scan recorded Python 3.9.6.
+
+```sh
+mkdir -p nikola/review/source-repos
+git clone --depth 1 --branch 3.1.3 https://github.com/pallets/flask.git nikola/review/source-repos/flask
+git clone --depth 1 --branch 8.5.1 https://github.com/pallets/click.git nikola/review/source-repos/click
+git clone --depth 1 --branch v2.32.5 https://github.com/psf/requests.git nikola/review/source-repos/requests
+```
+
+Scan the 40 suites and match findings to the existing labels in `annotation_file.csv`. Then run `score.py` on the generated scoring CSV.
+
+```sh
+review_run="$(mktemp -d)"
+PYTHONPATH=adeline python3 nikola/evaluate_review_packets.py nikola/review/Q0001-Q0040 \
+  --findings-dir "$review_run/findings" --out "$review_run/evaluation" &&
+  python3 nikola/score.py "$review_run/evaluation/scored_annotations.csv"
+```
+
+The detector writes raw findings for each suite and marks reviewer-identified sites with no match as `MISSED` in the scoring CSV. If a finding does not match any reviewed site, the run reports it for inspection. The combined annotations keep their original labels. To recalculate metrics from an existing `scored_annotations.csv`, run the last command on that file.
+
+The original scan matched 95 of 103 replacements. Agreement was 99/99 and Cohen’s kappa was undefined because both reviewers used the same label on every shared site. `OM001` raised zero flags, so precision was undefined. `OM001 + OM002` raised one false positive, giving 0% precision. Recall was undefined for both rule sets because the review contained zero harmful labels.
+
+## Evaluate on synthetic harmful mocks
+
+The [synthetic annotations](synthetic_mocks/annotations.csv) cover 15 targets across Click, Flask, and Requests. Each [test file](synthetic_mocks/tests) contains a baseline and two patched variants that share an assertion. One variant replaces the target directly and one replaces an internal helper. The synthetic labels were assigned from the behavior each patch bypasses or preserves, so the independent reviewer fields are blank. Five sites are labeled `uncertain` because their effect changes across parameterized cases. The scorer reports those sites separately and excludes them from precision and recall.
+
+The 99 jointly reviewed legitimate mocks are the pool for original-suite controls. The default sample reuses one from each of 20 suites. Larger samples take a second site per suite before taking a third, using packet IDs and source locations to order the selection. The detector runs after selection. The separate fixture-only report includes three hand-authored legitimate controls.
+
+With Python 3.13, pytest, and the benchmark dependencies installed, run the tests against the pinned source before running the detector.
+
+```sh
+repos_dir=nikola/review/source-repos
+PYTHONPATH="$repos_dir/click/src:$repos_dir/flask/src:$repos_dir/requests/src" \
+  python3 -m pytest -q nikola/synthetic_mocks/tests
+```
+
+From the repository root, run the 65-site evaluation with 30 harmful mocks, 30 reviewed legitimate controls, and five uncertain sites. The script creates `nikola/synthetic_mocks/results`. If that directory already exists, choose a new path for `--out`.
+
+```sh
+PYTHONPATH=adeline:nikola python3 nikola/synthetic_mocks/prepare_scores.py \
+  --natural-controls 30 --out nikola/synthetic_mocks/results &&
+  python3 nikola/score.py nikola/synthetic_mocks/results/scored_annotations.csv --detector-only
+```
+
+[`prepare_scores.py`](synthetic_mocks/prepare_scores.py) reads the existing tests and labels, selects reviewed controls, runs the static detector, and matches its findings to the annotated sites. It writes `scored_annotations.csv`, `findings.json`, and `synthetic_only.csv` inside the directory passed to `--out`. [`score.py`](score.py) calculates the metrics from `scored_annotations.csv`. Omit `--natural-controls` to use 20 reviewed controls, or pass `--natural-controls 0` to score only the synthetic tests.
+
+Keep `scored_annotations.csv` as the generated evaluation artifact. Git ignores the raw findings and synthetic-only CSV in `nikola/synthetic_mocks/results`.
+
+The scorer reports precision and recall for `OM001` alone and for `OM001` plus `OM002`. Both recall calculations use all harmful mocks as the denominator. For direct-target recall, use only harmful direct replacements as the denominator. Report the controlled results separately from the original-suite evaluation because the chosen mix of cases affects precision.
+
+The comparison of test-generation approaches is documented in the [expanded study results](../ismayil/results/expanded-study/RESULTS.md).
+
 ## Demo on ten mock instances
 
-I (Nikola) am Reviewer A (`reviewer_a`) in the [demo annotation sheet](demo_annotations.csv). Reviewer B (`reviewer_b`) is simulated. The disagreement is scripted for the demo. The findings come from running the detector on the example tests.
+We used this demo during development to check the labeling and scoring workflow. Its results are excluded from the final project report.
+
+I (Nikola) am Reviewer A (`reviewer_a`) in the [demo annotation sheet](demo/demo_annotations.csv). Reviewer B (`reviewer_b`) is simulated. The disagreement is scripted for the demo. The findings come from running the detector on the example tests.
 
 `demo_annotations.csv` is the finished sheet for the whole demo. It already shows the original reviewer labels from step 2, the final labels from step 3, and the detector columns filled in after the scans in step 4.
 
@@ -194,7 +266,7 @@ My labels as Reviewer A matched the simulated Reviewer B’s labels on **9 of 10
 With `--agreement-only`, the scorer compares the original labels in `reviewer_a` and `reviewer_b`, as recorded before the disagreement was resolved. It treats `uncertain` as a third label and ignores `detector_rule` and `detector_resolved_target`. Both detector columns can be blank at this step. To reproduce the result, run this from the repository root.
 
 ```sh
-python nikola/score.py nikola/demo_annotations.csv --agreement-only
+python nikola/score.py nikola/demo/demo_annotations.csv --agreement-only
 ```
 
 ### 3. Final labels and the reviewer disagreement
@@ -226,7 +298,7 @@ The harmful patch on checkout line 37 had no matching finding. We entered `MISSE
 We used the scoring script to compare the detector findings with the final annotations.
 
 ```sh
-python nikola/score.py nikola/demo_annotations.csv
+python nikola/score.py nikola/demo/demo_annotations.csv
 ```
 
 The scorer prints the report to standard output. Add `> results.txt` to the command to save the output to a file.
@@ -236,18 +308,4 @@ The scorer prints the report to standard output. Add `> results.txt` to the comm
 | `OM001` | 1 of 1 flags was harmful (100.0%) | 1 of 3 harmful mocks was flagged (33.3%) |
 | `OM001` or `OM002` | 2 of 6 flags were harmful (33.3%) | 2 of 3 harmful mocks were flagged (66.7%) |
 
-Here, adding `OM002` catches the harmful discount mock and flags four legitimate pricing mocks. The detector found 9 of the 10 mock instances and returned a resolved target for 7. The demo excludes one final `uncertain` label from precision and recall. See the [saved demo results](demo_results.txt) and the [scoring script](score.py).
-
-## Apply the same workflow to the benchmark
-
-The expanded study uses independent reviews by Ismayil Abdullazade and Nikola Zadorozhny. The simulated demo above remains a demonstration and is excluded from study agreement and detector accuracy.
-
-Generate blinded packets with `ismayil/tools/prepare_annotations.py` after generation completes. Each reviewer receives the same test suites and source contracts, a separate blank label sheet, and an inventory sheet for recording that every suite was inspected, including suites with no replacements. The packet names hide the model, arm, repetition and detector output. Source code may still suggest a testing strategy, so this is procedural blinding rather than a guarantee that the condition cannot be inferred.
-
-Keep the private mapping and the other reviewer’s sheet out of the review packet. Reviewers independently enumerate all replacement instances before labeling them, so detector misses can enter the inventory. Do not use the detector export as the complete list of mocks. Lock and preserve the original sheets, reconcile instance inventories, then adjudicate label disagreements with reasons. Record inventory disagreements separately from label agreement.
-
-Use this scorer’s documented columns for the reconciled sheet. Preserve original `reviewer_a` and `reviewer_b` labels, fill the adjudicated `final_label`, and match detector findings only after independent review. Include `MISSED` for human-identified mocks without a matching detector finding. A detector-only finding adjudicated as `not_a_mock` must retain its detector rule, with both reviewer-label fields blank. Report uncertain labels, inventory exclusions and undefined metrics explicitly. No precision, recall, or agreement result should be claimed until real sheets have been completed.
-
-See the [expanded protocol](../ismayil/study/PROTOCOL.md) and [pipeline commands](../ismayil/README.md#run-the-expanded-study).
-
-The [reconciliation tool](../ismayil/tools/reconcile_annotations.py) checks that both inventories cover the complete sample, locks the inputs by hash, and prepares `adjudication.csv`. Original labels remain available even when only one reviewer found an instance. Report those inventory disagreements separately: Cohen’s kappa on jointly enumerated instances does not measure agreement about missed instances. Detector-only rows and unresolved target matches need manual adjudication before scoring.
+Here, adding `OM002` catches the harmful discount mock and flags four legitimate pricing mocks. The detector found 9 of the 10 mock instances and returned a resolved target for 7. The demo excludes one final `uncertain` label from precision and recall. See the [saved demo results](demo/demo_results.txt) and the [scoring script](score.py).

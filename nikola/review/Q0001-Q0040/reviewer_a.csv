@@ -1,0 +1,103 @@
+packet_id,line,column,test_name,patch_target,label,reason
+Q0001,60,9,factory,requests.adapters.HTTPAdapter.send,legitimate,the adapter fakes the http replies. requests still has to follow the redirect and rebuild the request.
+Q0002,21,5,module_writer,sys.path,legitimate,adds the temp folder so python can find the test files. Flask still has to import them and find the app.
+Q0002,113,5,test_locate_app_handles_a_missing_module_according_to_flag,sys.modules,legitimate,Clears any cached copy so flask has to try the import and deal with the missing module.
+Q0003,169,5,test_standard_output_context_cleanup_does_not_close_stream,sys.stdout,legitimate,swaps stdout for a stream we can check. click still decides when to flush it and leaves it open
+Q0003,200,5,test_standard_input_is_flushed_but_not_closed,sys.stdin,legitimate,gives click a stream to read from. click still has to flush it without closing it.
+Q0005,45,5,test_invoke_parses_string_args_and_empty_args_ignore_sys_argv,sys.argv,legitimate,sets host args so the test can check that click ignores them when no args are passed.
+Q0005,119,5,test_invoke_exception_capture_precedence_and_restoration,os.environ,legitimate,starts with the env var unset so the test can check that click removes it after an error.
+Q0005,243,5,test_invoke_environment_precedence_and_restoration,os.environ,legitimate,sets the outside value so click has to use the override and restore the original afterward.
+Q0005,244,5,test_invoke_environment_precedence_and_restoration,os.environ,legitimate,Sets a value so the test can check that click removes it during the run and brings it back afterward.
+Q0005,245,5,test_invoke_environment_precedence_and_restoration,os.environ,legitimate,starts with the runner only var unset so the test can check that click cleans it up.
+Q0005,246,5,test_invoke_environment_precedence_and_restoration,os.environ,legitimate,starts with the invoke only var unset so the test can check that it stays gone after the run.
+Q0005,322,5,test_isolation_restores_process_state_after_an_exception,os.environ,legitimate,sets an outside value so the test can check that click restores it after an error.
+Q0005,380,5,test_isolation_pdb_defaults_to_terminal_and_honors_explicit_streams,sys.__stdin__,legitimate,supplies a known terminal input stream so the test can check which input the debugger picks.
+Q0005,381,5,test_isolation_pdb_defaults_to_terminal_and_honors_explicit_streams,sys.__stdout__,legitimate,same but for output
+Q0006,15,5,isolate_netrc,os.environ,legitimate,points netrc at a missing file so the test won't pick up credentials from the machine.
+Q0006,35,5,netrc_credentials,os.environ,legitimate,points netrc at a temp file. requests still has to read it and pick credentials for the new host.
+Q0006,330,5,test_redirect_workflow_applies_rebuild_auth_to_subsequent_request,requests.adapters.HTTPAdapter.send,legitimate,fakes the http replies. requests still follows the redirect and decides what to do with auth.
+Q0006,331,5,test_redirect_workflow_applies_rebuild_auth_to_subsequent_request,requests.adapters.HTTPAdapter.send,legitimate,keeps the https follow-up offline so the test can check the auth header requests actually sends.
+Q0007,34,5,test_precedence_through_command_workflow,os.environ,legitimate,clears the host env var so click picks from the values set up for this run.
+Q0007,62,9,test_falsy_values_are_not_treated_as_missing,os.environ,legitimate,adds an env fallback so the test can check that a falsy command-line value still wins.
+Q0007,66,9,test_falsy_values_are_not_treated_as_missing,os.environ,legitimate,clears the env var so click reaches the default map and handles its falsy value.
+Q0007,71,9,test_falsy_values_are_not_treated_as_missing,os.environ,legitimate,keeps the env out of the way so click can use the falsy parameter default.
+Q0007,157,5,test_higher_precedence_sources_skip_lower_default_callables,os.environ,legitimate,sets an env value so click has to choose a source without calling either default function.
+Q0007,202,13,test_environment_variables_use_first_nonempty_value,os.environ,legitimate,makes the env var missing for this case. click still has to look for the next value.
+Q0007,204,13,test_environment_variables_use_first_nonempty_value,os.environ,legitimate,sets one of the candidate values. click still picks the first nonempty one.
+Q0007,216,5,test_empty_environment_value_falls_through_to_default_map,os.environ,legitimate,sets an empty env var so the test can check that click falls back to the default map.
+Q0007,255,5,test_multivalue_environment_and_default_map_strings_are_split,os.environ,legitimate,clears any leftover env value so the default map cases can reach the real splitting code.
+Q0007,257,9,test_multivalue_environment_and_default_map_strings_are_split,os.environ,legitimate,puts the raw string in the env. click still has to split it into two values.
+Q0009,24,5,isolate_environment,os.environ,legitimate,clears the host debug setting so the test starts with it unset.
+Q0009,25,5,isolate_environment,sys.path,legitimate,uses a copy of the import path so flask can change it without leaving changes behind.
+Q0009,59,5,isolated_discovery_dir,sys.path,legitimate,limits the import path to the temp folder. flask still has to find the app.
+Q0009,76,5,test_callback_takes_precedence_and_result_is_cached,os.environ,legitimate,sets debug before the first load so the test can check that flask reads it.
+Q0009,98,5,test_callback_takes_precedence_and_result_is_cached,os.environ,legitimate,changes debug after loading so the test can check that the cached app keeps its setting.
+Q0009,124,5,test_load_app_updates_debug_through_environment,os.environ,legitimate,supplies the debug value. flask still has to interpret it and update the app.
+Q0009,136,5,test_load_app_can_leave_debug_untouched,os.environ,legitimate,sets a conflicting debug value so the test can check that flask leaves the app setting alone.
+Q0009,324,5,test_import_error_inside_explicit_module_is_wrapped,sys.path,legitimate,limits imports to the temp folder so the dependency stays missing. flask still handles the import error.
+Q0009,346,5,test_locate_app_missing_module_return_or_raise,sys.path,legitimate,keeps the module missing so the test can check whether flask returns none or raises.
+Q0010,16,13,clear_ambient_completion_requests,os.environ,legitimate,clears any shell completion flags already set so they don't affect the command tests.
+Q0010,290,5,test_none_args_uses_sys_argv,sys.argv,legitimate,sets the process args so the test can check that click reads them when no args are passed.
+Q0010,309,5,test_shell_completion_exits_before_parsing_or_callback,os.environ,legitimate,requests shell completion through the env. click still has to handle it before parsing args.
+Q0010,333,9,test_interrupt_during_error_reporting_preserves_intended_exit_code,click.exceptions.ClickException.show,legitimate,makes error reporting raise an interrupt. click still has to keep the original exit code.
+Q0010,359,5,test_epipe_pacifies_streams_and_exits_with_failure,sys.stdout,legitimate,gives click a test output stream so the test can check that click wraps it after a broken pipe.
+Q0010,360,5,test_epipe_pacifies_streams_and_exits_with_failure,sys.stderr,legitimate,swaps in a test error stream. click still has to wrap it when the pipe breaks
+Q0011,26,5,test_missing_path_short_circuits_unless_exists_is_required,os.access,legitimate,records any permission check so the test can see whether click skips it for a missing path
+Q0011,132,5,test_access_denial_produces_specific_error_and_stops_checks,os.access,legitimate,denies one permission check. click still has to report the right error and stop checking
+Q0011,177,5,test_access_flags_control_checks_and_successful_result,os.access,legitimate,lets the checks pass and records which ones click actually asks for
+Q0011,196,5,test_resolve_path_interacts_with_access_checks,os.access,legitimate,records which paths click passes to the permission checks after resolving the path.
+Q0011,225,5,test_allowed_dash_bypasses_all_path_validation,os.stat,legitimate,fails if click tries to stat the dash input. the real converter still decides whether to skip it.
+Q0011,226,5,test_allowed_dash_bypasses_all_path_validation,os.access,legitimate,fails if click checks permissions for the dash input.
+Q0013,66,5,test_rejects_disallowed_node_types_before_access_checks,os.access,legitimate,fails if a permission check runs after click rejects the file type.
+Q0013,84,5,test_missing_path_returns_early_when_existence_is_not_required,os.access,legitimate,makes an unexpected permission check fail. click still has to return early for the missing path.
+Q0013,146,5,test_permission_denial_produces_specific_error,os.access,legitimate,sets up a permission denial so click has to report the matching error
+Q0013,166,5,test_resolved_path_is_used_except_for_executable_access_check,os.access,legitimate,records which path is checked. click still picks the path for each permission.
+Q0013,191,5,test_disabled_permission_flags_do_not_call_access,os.access,legitimate,fails if click calls the permission check with all permission flags off
+Q0014,155,5,test_standard_output_is_flushed_but_not_closed,sys.stdout,legitimate,uses a stream that counts flushes. click still has to flush it and leave it open.
+Q0017,24,5,isolate_environment,os.environ,legitimate,starts with the host debug setting cleared.
+Q0017,25,5,isolate_environment,sys.path,legitimate,copies the import path so changes made during the test don't stick around
+Q0017,39,17,clean,sys.modules,legitimate,removes cached modules before the test so flask has to look them up again.
+Q0017,65,5,test_callback_takes_precedence_and_result_is_cached,os.environ,legitimate,turns debug on for the first load. flask still has to read the setting.
+Q0017,88,5,test_callback_takes_precedence_and_result_is_cached,os.environ,legitimate,changes the debug setting so the test can check that the cached app keeps its old value.
+Q0017,113,5,test_load_app_updates_debug_through_environment,os.environ,legitimate,sets the debug value. flask still has to interpret it and update the app.
+Q0017,125,5,test_load_app_can_leave_debug_untouched,os.environ,legitimate,sets debug off in the env so the test can check that flask leaves the app setting alone.
+Q0017,270,5,test_no_import_path_or_default_file_raises_clear_error,sys.path,legitimate,keeps the search in the empty temp folder. flask still has to report that it couldn't find an app.
+Q0017,325,5,test_locate_app_missing_module_return_or_raise,sys.path,legitimate,limits where python looks. flask still has to handle the missing module.
+Q0019,25,9,isolated_environment,os.environ,legitimate,clears host proxy and credential settings so they don't get into the redirect tests.
+Q0019,82,5,transport,requests.adapters.HTTPAdapter.send,legitimate,feeds requests scripted replies while the real redirect code builds and sends the follow-up.
+Q0022,16,13,clear_ambient_completion_requests,os.environ,legitimate,clears existing shell completion flags before the command tests run.
+Q0022,285,5,test_none_args_uses_sys_argv,sys.argv,legitimate,supplies process args. click still has to read and parse them.
+Q0022,304,5,test_shell_completion_exits_before_parsing_or_callback,os.environ,legitimate,sets the completion flag so the test can check that click handles it before parsing args
+Q0022,328,9,test_interrupt_during_error_reporting_preserves_intended_exit_code,click.exceptions.ClickException.show,legitimate,makes error reporting get interrupted. click still has to exit with the original code.
+Q0022,354,5,test_epipe_pacifies_streams_and_exits_with_failure,sys.stdout,legitimate,gives the test an output stream it can check after click handles the broken pipe
+Q0022,355,5,test_epipe_pacifies_streams_and_exits_with_failure,sys.stderr,legitimate,swaps in an error stream so the test can see whether click wraps it
+Q0023,283,5,test_auth_precedence_and_netrc_lookup,requests.sessions.get_netrc_auth,legitimate,controls what netrc returns. requests still decides if it should look there and which auth to use
+Q0023,310,5,test_url_credentials_are_used_after_netrc_only_without_explicit_auth,requests.sessions.get_netrc_auth,legitimate,makes netrc come up empty so requests has to choose between url credentials and explicit auth.
+Q0024,20,13,isolate_proxy_environment,os.environ,legitimate,clears host proxy settings so only the test's values affect the result
+Q0024,24,5,isolate_proxy_environment,requests.utils.getproxies,legitimate,uses the env-only proxy reader. requests still decides which proxies to use
+Q0024,25,5,isolate_proxy_environment,requests.utils.proxy_bypass,legitimate,keeps the fallback bypass check independent of the machine's proxy settings
+Q0024,105,9,test_resolve_proxies_precedence_and_trust_env,os.environ,legitimate,sets the env proxies for this case. requests still has to apply the precedence rules.
+Q0024,144,5,test_no_proxy_exclusions_apply_consistently,os.environ,legitimate,sets a proxy so the test can check that a matching exclusion skips it.
+Q0024,157,5,test_explicit_no_proxy_overrides_environment_exclusion,os.environ,legitimate,gives requests a proxy to use when the explicit exclusion doesn't match.
+Q0024,158,5,test_explicit_no_proxy_overrides_environment_exclusion,os.environ,legitimate,sets an env exclusion that does match so the test can check that the explicit setting wins
+Q0024,180,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,adds the http proxy for requests to read into the proxy map.
+Q0024,181,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,adds an https proxy so the test can check that it shows up in the map too
+Q0024,182,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,adds the fallback proxy. requests still has to include it in the map
+Q0024,190,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,adds a matching exclusion so the test can check that requests returns no proxies
+Q0032,21,5,module_writer,sys.path,legitimate,puts the temp folder on the import path. flask still has to import the file and find the app.
+Q0032,113,5,test_locate_app_handles_a_missing_module_according_to_flag,sys.modules,legitimate,clears any cached copy so flask actually tries the missing import.
+Q0034,147,5,test_confirm_converts_keyboard_interrupt_to_abort,click.termui.visible_prompt_func,legitimate,makes the input prompt raise an interrupt. click still has to turn it into an abort.
+Q0035,20,13,isolate_proxy_environment,os.environ,legitimate,clears host proxy settings before setting up the test values.
+Q0035,24,5,isolate_proxy_environment,requests.utils.getproxies,legitimate,uses the env-only proxy reader so system settings don't affect what requests sees
+Q0035,25,5,isolate_proxy_environment,requests.utils.proxy_bypass,legitimate,uses the env-only bypass check. requests still has to decide whether to use a proxy.
+Q0035,105,9,test_resolve_proxies_precedence_and_trust_env,os.environ,legitimate,loads the proxy settings for this case. requests still has to apply the precedence rules.
+Q0035,149,5,test_no_proxy_exclusions_apply_consistently,os.environ,legitimate,sets up a proxy so the test can check that a matching exclusion skips it
+Q0035,163,5,test_explicit_no_proxy_overrides_environment_exclusion,os.environ,legitimate,gives requests an http proxy to use if the explicit exclusion doesn't match.
+Q0035,164,5,test_explicit_no_proxy_overrides_environment_exclusion,os.environ,legitimate,sets a matching env exclusion so the test can check that the explicit setting takes priority
+Q0035,185,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,sets the http proxy for requests to pick up from the env
+Q0035,186,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,adds an https proxy so the test can check that it shows up in the map
+Q0035,187,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,adds the fallback proxy for requests to include in the env ma.
+Q0035,195,5,test_get_environ_proxies_returns_full_mapping_and_honors_environment_no_proxy,os.environ,legitimate,adds a matching exclusion. requests still has to skip the env proxies
+Q0035,210,5,test_urls_without_hostnames_bypass_environment_proxies,os.environ,legitimate,sets a fallback proxy so the test can check that requests skips it for a url with no host
+Q0039,287,5,test_prepare_request_auth_precedence_and_netrc_boundary,requests.sessions.get_netrc_auth,legitimate,controls the netrc result. requests still decides when to look it up and which auth to use
+Q0039,333,5,test_prepare_request_netrc_and_url_auth_interaction,requests.sessions.get_netrc_auth,legitimate,gives netrc a hit or a miss so the test can check when requests falls back to url credentials.

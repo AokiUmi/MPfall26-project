@@ -155,7 +155,7 @@ def prepare(
     (destination / "REVIEW_INSTRUCTIONS.md").write_text(INSTRUCTIONS)
     guide = Path(__file__).resolve().parents[2] / "nikola/README.md"
     (destination / "LABELING_GUIDE.md").write_text(
-        guide.read_text().split("## Demo on ten mock instances")[0]
+        guide.read_text().split("<!-- end of labeling guide -->", 1)[0]
     )
     for reviewer, name in zip(("a", "b"), reviewer_names):
         labels = destination / f"reviewer_{reviewer}.csv"

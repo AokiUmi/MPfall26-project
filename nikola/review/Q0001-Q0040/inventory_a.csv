@@ -1,0 +1,41 @@
+packet_id,reviewer_name,all_replacements_enumerated,no_replacements,notes
+Q0001,Nikola Zadorozhny,yes,no,one fake http adapter at line 60
+Q0002,Nikola Zadorozhny,yes,no,Two import setup changes lines 21 and 113
+Q0003,Nikola Zadorozhny,yes,no,two stream swaps at lines 169 and 200
+Q0004,Nikola Zadorozhny,yes,yes,don't see any mock. just cookie inputs and app settings. the real session code still runs.
+Q0005,Nikola Zadorozhny,yes,no,nine patches for args and env vars and terminal streams
+Q0006,Nikola Zadorozhny,yes,no,two netrc env patches and two adapter mounts
+Q0007,Nikola Zadorozhny,yes,no,ten env patches
+Q0008,Nikola Zadorozhny,yes,yes,
+Q0009,Nikola Zadorozhny,yes,no,nine setup changes for debug and imports. flask still finds and loads the app.
+Q0010,Nikola Zadorozhny,yes,no,six replacements for completion flags and args and error handling.
+Q0011,Nikola Zadorozhny,yes,no,six patches for filesystem and permission checks.
+Q0012,Nikola Zadorozhny,yes,yes,just url and parameter inputs. the real url prep code runs.
+Q0013,Nikola Zadorozhny,yes,no,five permission check patches
+Q0014,Nikola Zadorozhny,yes,no,one stdout swap to check flushing and cleanup
+Q0015,Nikola Zadorozhny,yes,yes,no mocks. requests handles the url inputs directly
+Q0016,Nikola Zadorozhny,yes,yes,registers test commands and callbacks. click still runs the group logic
+Q0017,Nikola Zadorozhny,yes,no,nine setup changes for debug and imports.
+Q0018,Nikola Zadorozhny,yes,yes,passes commands and  a normalizer into the real lookup code.
+Q0019,Nikola Zadorozhny,yes,no,one env cleanup site and one scripted transport patch.
+Q0020,Nikola Zadorozhny,yes,yes,feeds text and options into the real wrapper.
+Q0021,Nikola Zadorozhny,yes,yes,sets up session data and app config. the real cookie code runs.
+Q0022,Nikola Zadorozhny,yes,no,six replacements for completion and args and error handling
+Q0023,Nikola Zadorozhny,yes,no,two netrc lookup patches. hooks and auth callbacks are inputs
+Q0024,Nikola Zadorozhny,yes,no,eleven patches for proxy env vars and system proxy lookup.
+Q0025,Nikola Zadorozhny,yes,yes,uses real click groups with test commands and callbacks - no mocks
+Q0026,Nikola Zadorozhny,yes,yes,real command lookup
+Q0027,Nikola Zadorozhny,yes,yes,real command and callback
+Q0028,Nikola Zadorozhny,yes,yes,just header inputs
+Q0029,Nikola Zadorozhny,yes,yes,just text and widths
+Q0030,Nikola Zadorozhny,yes,yes,real form and body encoding - no mocks
+Q0031,Nikola Zadorozhny,yes,yes,real groups and subcommands
+Q0032,Nikola Zadorozhny,yes,no,two import setupo patches
+Q0033,Nikola Zadorozhny,yes,yes,real calls with test defaults
+Q0034,Nikola Zadorozhny,yes,no,one prompt interrupt patch
+Q0035,Nikola Zadorozhny,yes,no,twelve proxy and env patches
+Q0036,Nikola Zadorozhny,yes,yes, no mocks
+Q0037,Nikola Zadorozhny,yes,yes,no mocks
+Q0038,Nikola Zadorozhny,yes,yes,no mocks
+Q0039,Nikola Zadorozhny,yes,no,two netrc lookup patches
+Q0040,Nikola Zadorozhny,yes,yes,no mocks
