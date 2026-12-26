@@ -11,7 +11,7 @@ We investigate whether static feedback can help models avoid this problem. Our d
 | `adeline/` | AST-based mock detector and regression tests | [Detector README](adeline/README.md) |
 | `chiahua/` | Pinned benchmark, coverage, and mutation evaluator | [Evaluation README](chiahua/README.md) |
 | `ismayil/` | LLM generation, self-review, guided repair, and experiment artifacts | [Pipeline README](ismayil/README.md) |
-| `nikola/` | Annotation guidelines, labeling templates, and scoring | [Annotation README](nikola/README.md) |
+| `nikola/` | Human annotations and detector evaluation | [Annotation README](nikola/README.md) |
 | `docs/` | Integration notes, related work, and pilot results | [Integration handoff](docs/HANDOFF.md) |
 
 ## Experimental design
@@ -83,9 +83,29 @@ We completed 30 cases across Flask, Click, and Requests, with three repetitions 
 
 The usable score is zero when the submitted suite does not pass in full. Guided repair scored 1.43 percentage points below self-review, with a 95% case-bootstrap interval from −6.89 to +3.90 points. The experiment does not establish a reliable advantage for guided repair. The controlled helper-mocking example demonstrates why workflow mutation is needed; it is separate from these comparative results.
 
-The [study report](ismayil/results/expanded-study/) includes the results, audit, costs, and provenance. The [protocol](ismayil/study/PROTOCOL.md) records the fixed analysis and infrastructure amendments. Independent reviews by Nikola and Ismayil remain pending; [blinded packets](ismayil/study/review-packets/) are ready. Detector accuracy and human agreement cannot be reported until those reviews and adjudication are complete.
+The [study report](ismayil/results/expanded-study/) includes the results, audit, costs, and provenance. The [protocol](ismayil/study/PROTOCOL.md) records the fixed analysis and infrastructure amendments.
 
 See the [proposal](Proposal.md), [research notes](docs/RESEARCH.md), and [pipeline instructions](ismayil/README.md).
+
+## Detector evaluation
+
+**Results.** The detector matched 95 of 103 mock sites across 40 manually reviewed suites. All 103 were legitimate. In the controlled evaluation - synthetic dataset, `OM001` and `OM002` together flagged 29 of 30 harmful mocks and 1 of 30 legitimate mocks, for 96.7% precision and recall. Five uncertain cases were excluded from those metrics.
+
+Set up the pinned source checkouts, then run both evaluations from the repository root. [Checkout instructions](nikola/README.md#run-the-detector-on-the-review-packets)
+
+```sh
+evaluation_dir="$(mktemp -d)"
+
+PYTHONPATH=adeline python3 nikola/evaluate_review_packets.py nikola/review/Q0001-Q0040 \
+  --findings-dir "$evaluation_dir/findings" --out "$evaluation_dir/review" &&
+  python3 nikola/score.py "$evaluation_dir/review/scored_annotations.csv"
+
+PYTHONPATH=adeline:nikola python3 nikola/synthetic_mocks/prepare_scores.py \
+  --natural-controls 30 --out "$evaluation_dir/synthetic" &&
+  python3 nikola/score.py "$evaluation_dir/synthetic/scored_annotations.csv" --detector-only
+```
+
+See Nikola’s README for the [combined reviewer annotations](nikola/README.md#human-review-of-q0001q0040) and [synthetic test setup](nikola/README.md#evaluate-on-synthetic-harmful-mocks).
 
 ## Team responsibilities
 
