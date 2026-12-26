@@ -188,6 +188,7 @@ I (Nikola) and Ismayil independently reviewed 40 blinded test suites. The packet
 | [Reviewer A](review/Q0001-Q0040/reviewer_a.csv) and [Reviewer B](review/Q0001-Q0040/reviewer_b.csv) | Independent labels and reasons |
 | [Inventory A](review/Q0001-Q0040/inventory_a.csv) and [Inventory B](review/Q0001-Q0040/inventory_b.csv) | Reviewed suites, including those with zero replacements |
 | [Combined annotations](review/Q0001-Q0040/annotation_file.csv) | Every mock found by either reviewer, with the labels and reasons they supplied |
+| [Scored annotations](review/Q0001-Q0040/results/scored_annotations.csv) | The combined annotations matched against the saved detector findings |
 | [Original packets](review/Q0001-Q0040/packets) | Test suites and contracts specifying the target, boundaries, and source revision |
 | [Source licenses](review/Q0001-Q0040/THIRD_PARTY_LICENSES) | License notices for the packet source excerpts |
 
@@ -213,7 +214,11 @@ PYTHONPATH=adeline python3 nikola/evaluate_review_packets.py nikola/review/Q0001
   python3 nikola/score.py "$review_run/evaluation/scored_annotations.csv"
 ```
 
-The detector writes raw findings for each suite and marks reviewer-identified sites with no match as `MISSED` in the scoring CSV. If a finding does not match any reviewed site, the run reports it for inspection. The combined annotations keep their original labels. To recalculate metrics from an existing `scored_annotations.csv`, run the last command on that file.
+The detector writes raw findings for each suite and marks reviewer-identified sites with no match as `MISSED` in the scoring CSV. If a finding does not match any reviewed site, the run reports it for inspection. The combined annotations keep their original labels. To recalculate metrics from the saved findings, run:
+
+```sh
+python3 nikola/score.py nikola/review/Q0001-Q0040/results/scored_annotations.csv
+```
 
 The original scan matched 95 of 103 replacements. Agreement was 99/99 and Cohen’s kappa was undefined because both reviewers used the same label on every shared site. `OM001` raised zero flags, so precision was undefined. `OM001 + OM002` raised one false positive, giving 0% precision. Recall was undefined for both rule sets because the review contained zero harmful labels.
 

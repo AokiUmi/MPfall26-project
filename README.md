@@ -105,7 +105,7 @@ PYTHONPATH=adeline:nikola python3 nikola/synthetic_mocks/prepare_scores.py \
   python3 nikola/score.py "$evaluation_dir/synthetic/scored_annotations.csv" --detector-only
 ```
 
-See Nikola’s README for the [combined reviewer annotations](nikola/README.md#human-review-of-q0001q0040) and [synthetic test setup](nikola/README.md#evaluate-on-synthetic-harmful-mocks).
+See the [saved review scoring CSV](nikola/review/Q0001-Q0040/results/scored_annotations.csv), [combined reviewer annotations](nikola/README.md#human-review-of-q0001q0040), and [synthetic test setup](nikola/README.md#evaluate-on-synthetic-harmful-mocks).
 
 ## Team responsibilities
 
