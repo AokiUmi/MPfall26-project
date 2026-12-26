@@ -228,20 +228,21 @@ The [synthetic annotations](synthetic_mocks/annotations.csv) cover 15 targets ac
 
 The 99 jointly reviewed legitimate mocks are the pool for original-suite controls. The default sample reuses one from each of 20 suites. Larger samples take a second site per suite before taking a third, using packet IDs and source locations to order the selection. The detector runs after selection. The separate fixture-only report includes three hand-authored legitimate controls.
 
-With Python 3.13, pytest, and the benchmark dependencies installed, run the tests against the pinned source before running the detector.
+With Python 3.13, pytest, and the benchmark dependencies installed, run the tests against the pinned source before running the detector. The `-s` option disables pytest output capture so the stdout tests can use their replacement stream.
 
 ```sh
 repos_dir=nikola/review/source-repos
 PYTHONPATH="$repos_dir/click/src:$repos_dir/flask/src:$repos_dir/requests/src" \
-  python3 -m pytest -q nikola/synthetic_mocks/tests
+  python3 -m pytest -q -s nikola/synthetic_mocks/tests
 ```
 
-From the repository root, run the 65-site evaluation with 30 harmful mocks, 30 reviewed legitimate controls, and five uncertain sites. The script creates `nikola/synthetic_mocks/results`. If that directory already exists, choose a new path for `--out`.
+From the repository root, run the 65-site evaluation with 30 harmful mocks, 30 reviewed legitimate controls, and five uncertain sites. Use a fresh output directory to reproduce the saved results.
 
 ```sh
+synthetic_run="$(mktemp -d)"
 PYTHONPATH=adeline:nikola python3 nikola/synthetic_mocks/prepare_scores.py \
-  --natural-controls 30 --out nikola/synthetic_mocks/results &&
-  python3 nikola/score.py nikola/synthetic_mocks/results/scored_annotations.csv --detector-only
+  --natural-controls 30 --out "$synthetic_run/evaluation" &&
+  python3 nikola/score.py "$synthetic_run/evaluation/scored_annotations.csv" --detector-only
 ```
 
 [`prepare_scores.py`](synthetic_mocks/prepare_scores.py) reads the existing tests and labels, selects reviewed controls, runs the static detector, and matches its findings to the annotated sites. It writes `scored_annotations.csv`, `findings.json`, and `synthetic_only.csv` inside the directory passed to `--out`. [`score.py`](score.py) calculates the metrics from `scored_annotations.csv`. Omit `--natural-controls` to use 20 reviewed controls, or pass `--natural-controls 0` to score only the synthetic tests.
